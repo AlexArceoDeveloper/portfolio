@@ -1,0 +1,150 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Operating flash | 2026M3 · ArceoReporting</title>
+  <style>:root {
+  --paper:#0e0e0f; --panel:#19191b; --text:#fff7ed; --accent:#f97316;
+  --muted:#bcb8b4; --rule:#39393c; --good:#82deb7; --bad:#ffac74;
+}
+* { box-sizing:border-box }
+body {
+  margin:0; color:var(--text); background:var(--paper);
+  font:16px/1.5 system-ui,sans-serif; font-variant-numeric:tabular-nums;
+}
+main { width:min(1080px,92%); margin:0 auto; padding:32px 0 }
+header,header strong,figcaption,.axis { display:flex; align-items:center; justify-content:space-between }
+header { border-bottom:1px solid var(--rule); padding-bottom:22px; gap:12px; flex-wrap:wrap }
+header strong { gap:10px; font-size:1.08rem }
+header b { background:var(--accent); color:#121212; padding:5px 8px; border-radius:9px }
+header span,h2,figcaption,thead,caption span,td::before {
+  font-size:.75rem; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); font-weight:650;
+}
+h1 { font-size:clamp(2rem,4.7vw,3.8rem); line-height:1.1; letter-spacing:-.05em; margin:34px 0 }
+.summary { display:grid; grid-template-columns:2fr 3fr; background:var(--panel); border:1px solid var(--rule); border-radius:18px }
+.result,figure { padding:clamp(20px,3vw,34px); margin:0; min-width:0 }
+.result { border-right:1px solid var(--rule); align-content:center }
+h2 { color:var(--accent); margin:0 0 6px }
+.result strong { font-size:clamp(2rem,4vw,3.4rem); letter-spacing:-.05em; line-height:1.25; overflow-wrap:anywhere }
+.result p { color:var(--muted); margin:4px 0 18px }
+.result span,td:last-child { font-weight:650 }
+.good { color:var(--good) }
+.bad { color:var(--bad) }
+figure { --label:10rem; --value:6rem; font-size:.88rem }
+figcaption { margin-bottom:22px }
+.bar { display:grid; grid-template-columns:var(--label) 1fr var(--value); align-items:center; margin-bottom:12px }
+.bar span { color:var(--text) }
+.bar strong { text-align:right }
+.track { position:relative; height:10px; border-radius:3px; background:var(--rule) }
+.track i { position:absolute; height:100%; background:currentColor; border-radius:2px }
+.track::after { content:""; position:absolute; left:50%; top:-4px; bottom:-4px; width:1px; background:var(--text) }
+.axis { position:relative; margin:0 var(--value) 0 var(--label); font-size:.73rem; color:var(--muted) }
+.axis span:nth-child(2) { position:absolute; left:50%; transform:translateX(-50%) }
+table { width:100%; border-collapse:collapse; text-align:right }
+caption { font-size:1.45rem; font-weight:700; letter-spacing:-.025em; text-align:left; margin:36px 0 10px }
+caption span { margin-left:8px }
+th,td { padding:16px 10px; border-bottom:1px solid var(--rule) }
+th:first-child { text-align:left }
+tbody tr:last-child { background:var(--panel); font-weight:700 }
+footer { margin-top:26px; font-size:.87rem; color:var(--muted) }
+footer strong { color:var(--text) }
+footer p { margin:4px 0 }
+@media (max-width:980px) {
+  .summary { grid-template-columns:1fr }
+  .result { border:0; border-bottom:1px solid var(--rule) }
+  .result p { margin-bottom:6px }
+}
+@media (max-width:760px) {
+  table,tbody,caption { display:block }
+  thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  tbody tr { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); padding:12px; border-top:1px solid var(--rule); gap:12px }
+  th,td { border:0; text-align:left; padding:0 }
+  th:first-child,td:last-child { grid-column:1 / -1 }
+  td[data-label]::before { content:attr(data-label); display:block }
+}
+@media (max-width:580px) {
+  .bar { grid-template-columns:1fr auto; gap:9px; margin-bottom:18px }
+  .track { grid-area:2 / 1 / 3 / 3 }
+  .axis { margin:0 }
+}
+@media print {
+  :root { --paper:white; --panel:#f6f6f6; --text:black; --accent:#b94d00; --muted:#444; --rule:#ddd; --good:#086447; --bad:#a43d00 }
+  main { width:100%; padding:0 }
+  .summary,tbody tr { break-inside:avoid }
+  .track,header b { print-color-adjust:exact }
+}</style>
+</head>
+<body>
+  <main>
+    <header>
+      <strong><b>A#</b> ArceoReporting</strong>
+      <span>Fictional data · EUR</span>
+    </header>
+    <h1>Operating flash | 2026M3</h1>
+    <section class="summary" aria-label="Period summary">
+      <div class="result">
+        <h2>Operating result</h2>
+        <strong>€47,600</strong>
+        <p>Budget: €41,500</p>
+        <span class="good">+14.7% · Favorable</span>
+      </div>
+      <figure aria-hidden="true">
+        <figcaption>Variance from budget <span>EUR</span></figcaption>
+        <div class="bar good">
+  <span>Revenue</span>
+  <div class="track"><i style="left:50%;width:50%"></i></div>
+  <strong>+8,500</strong>
+</div>
+<div class="bar bad">
+  <span>Operating expenses</span>
+  <div class="track"><i style="left:50%;width:14.1176%"></i></div>
+  <strong>+2,400</strong>
+</div>
+<div class="bar good">
+  <span>Operating result</span>
+  <div class="track"><i style="left:50%;width:35.8824%"></i></div>
+  <strong>+6,100</strong>
+</div>
+        <div class="axis"><span>−8,500</span><span>0</span><span>+8,500</span></div>
+      </figure>
+    </section>
+    <table>
+      <caption>Actual vs budget <span>EUR</span></caption>
+      <thead><tr>
+        <th scope="col">Metric</th><th scope="col">Actual</th><th scope="col">Budget</th>
+        <th scope="col">Variance</th><th scope="col">Var. %</th><th scope="col">Assessment</th>
+      </tr></thead>
+      <tbody><tr>
+  <th scope="row">Revenue</th>
+  <td data-label="Actual">120,500</td>
+  <td data-label="Budget">112,000</td>
+  <td data-label="Variance">+8,500</td>
+  <td data-label="Var. %">+7.6%</td>
+  <td class="good">Favorable</td>
+</tr>
+<tr>
+  <th scope="row">Operating expenses</th>
+  <td data-label="Actual">72,900</td>
+  <td data-label="Budget">70,500</td>
+  <td data-label="Variance">+2,400</td>
+  <td data-label="Var. %">+3.4%</td>
+  <td class="bad">Unfavorable</td>
+</tr>
+<tr>
+  <th scope="row">Operating result</th>
+  <td data-label="Actual">47,600</td>
+  <td data-label="Budget">41,500</td>
+  <td data-label="Variance">+6,100</td>
+  <td data-label="Var. %">+14.7%</td>
+  <td class="good">Favorable</td>
+</tr></tbody>
+    </table>
+    <footer>
+      <p><strong>Variance = actual − budget.</strong> Bars left of zero are below budget; bars to the right are above.
+      Lower expenses are favorable, as are higher revenue and operating result.</p>
+      <p>Operating result = revenue − operating expenses. A dash means the budget is zero, so a percentage is not available.</p>
+    </footer>
+  </main>
+</body>
+</html>

@@ -4,18 +4,27 @@
   <img src="assets/a-sharp-logo.png" alt="A# logo" width="88" />
 </p>
 
-# Alex Arceo | .NET, Azure and AI Automation
+# Alex Arceo | C#, .NET & AI
 
-Backend-focused software developer building secure APIs, cloud-ready integrations and practical automation with the Microsoft stack. This portfolio turns architecture decisions into runnable code, tests and deployment assets.
+I build APIs and AI agents with .NET. I also work on OneStream implementations and develop Workspace Assemblies in C#.
+
+Creo APIs y agentes de IA con .NET. También trabajo en implementaciones de OneStream y desarrollo Workspace Assemblies en C#.
 
 ## Portfolio website
 
-Explore the professional project presentations at [alexarceodeveloper.github.io/portfolio](https://alexarceodeveloper.github.io/portfolio/). Each demonstrator has an individual page with its focus, architecture, technology and verification evidence.
+Explore 12 projects in [English](https://alexarceodeveloper.github.io/portfolio/?lang=en) or [Spanish](https://alexarceodeveloper.github.io/portfolio/?lang=es). Each page explains the architecture and how to verify the project.
+
+**12 · [OneStream Workspace Assemblies](https://alexarceodeveloper.github.io/portfolio/projects/onestream-workspace-assemblies/?lang=en)** · [Ficha en español](https://alexarceodeveloper.github.io/portfolio/projects/onestream-workspace-assemblies/?lang=es)
+
+The standalone .NET 10 demo compares actual results with budget using simulated data. The native adapters must be compiled in the target OneStream environment.
+
+La demo independiente de .NET 10 compara los resultados reales con el presupuesto a partir de datos simulados. Los adaptadores nativos se compilan en el entorno de destino de OneStream.
 
 ## Selected engineering evidence
 
 | Project | What it demonstrates | Verification |
 | --- | --- | --- |
+| [OneStream Workspace Assemblies](https://github.com/AlexArceoDeveloper/OneStream-Workspace-Assemblies) | C# service factory in the Default workspace, XFBR, dynamic Cube Views, typed financial reporting and correlated logging | Standalone .NET 10 demo and tests in the linked repository |
 | [Field Assistant · Blazor Hybrid](10-field-assistant-blazor-hybrid) | .NET MAUI Blazor Hybrid, typed agent API integration, HTTPS boundaries, transient authentication and an offline-safe outbox | Windows release build plus executable core tests |
 | [AI Workflow Control Center](09-ai-workflow-control-center) | ASP.NET Core MVC, strongly typed Razor views, explainable routing and approval-aware workflow planning | Release build plus executable planning tests |
 | [Power Platform Service Requests](11-power-platform-service-requests) | Power Apps Canvas and Power Fx design, SharePoint list modelling, Power Automate flow design, Copilot Studio triage and source-control-friendly ALM boundaries | Offline schema and secret-safety validation |
@@ -30,7 +39,12 @@ Explore the professional project presentations at [alexarceodeveloper.github.io/
 
 ## Technical focus
 
-`C#` · `.NET 10` · `ASP.NET Core MVC` · `Razor` · `Python` · `FastAPI` · `REST APIs` · `AI agents` · `RAG` · `JWT` · `EF Core` · `PostgreSQL` · `AWS S3` · `SQL Server` · `Azure` · `Blazor` · `Blazor Hybrid` · `.NET MAUI` · `MQTT` · `Docker` · `Kubernetes` · `OpenTelemetry` · `CI/CD` · `Power Platform` · `AI integrations`
+- **C# & .NET:** .NET 10, ASP.NET Core MVC, REST APIs, EF Core, JWT, Blazor, Blazor Hybrid, .NET MAUI
+- **AI:** agents, RAG, model integrations, Python, FastAPI
+- **Business applications:** OneStream Workspace Assemblies, Power Platform
+- **Cloud & data:** Azure, SQL Server, T-SQL, PostgreSQL, AWS S3
+- **Web:** Angular, HTML, CSS, JavaScript, Razor
+- **Infrastructure & telemetry:** Docker, Kubernetes, MQTT, OpenTelemetry, CI/CD
 
 ## Quality gates
 
@@ -43,7 +57,7 @@ Every public increment is expected to pass:
 
 ## Explore locally
 
-Each project contains focused run instructions. A quick repository-wide validation can be reproduced by running the build and test commands defined in [the CI workflow](.github/workflows/ci.yml).
+For projects 01–11, follow each project's instructions or run the build and test commands from [the CI workflow](.github/workflows/ci.yml). Project 12 has its own [source, setup instructions and tests](https://github.com/AlexArceoDeveloper/OneStream-Workspace-Assemblies).
 
 ## Scope
 
