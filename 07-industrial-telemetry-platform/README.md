@@ -1,3 +1,7 @@
+[![Alex Arceo · C#, .NET, AI and OneStream](../assets/section-heading.svg)](https://alexarceodeveloper.github.io/portfolio/projects/industrial-telemetry-platform/)
+
+[Profile](https://github.com/AlexArceoDeveloper)　·　[Portfolio](https://alexarceodeveloper.github.io/portfolio/#projects)　·　[Project 07](https://alexarceodeveloper.github.io/portfolio/projects/industrial-telemetry-platform/)
+
 # Industrial Telemetry Platform
 
 A .NET 10, MQTT and Blazor demonstration for simulated industrial telemetry, alert classification and durable append-only event capture.

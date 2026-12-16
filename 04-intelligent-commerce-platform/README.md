@@ -1,3 +1,7 @@
+[![Alex Arceo · C#, .NET, AI and OneStream](../assets/section-heading.svg)](https://alexarceodeveloper.github.io/portfolio/projects/intelligent-commerce-platform/)
+
+[Profile](https://github.com/AlexArceoDeveloper)　·　[Portfolio](https://alexarceodeveloper.github.io/portfolio/#projects)　·　[Project 04](https://alexarceodeveloper.github.io/portfolio/projects/intelligent-commerce-platform/)
+
 # Intelligent Commerce Platform
 
 A production-minded .NET reference project for payment orchestration, signed webhooks and explainable risk assessment.

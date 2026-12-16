@@ -1,3 +1,7 @@
+[![Alex Arceo · C#, .NET, AI and OneStream](../../assets/section-heading.svg)](https://alexarceodeveloper.github.io/portfolio/projects/power-platform-service-requests/)
+
+[Profile](https://github.com/AlexArceoDeveloper)　·　[Portfolio](https://alexarceodeveloper.github.io/portfolio/#projects)　·　[Project 11](https://alexarceodeveloper.github.io/portfolio/projects/power-platform-service-requests/)　·　[README](../README.md)
+
 # Canvas app specification
 
 ## Screens

@@ -1,3 +1,7 @@
+[![Alex Arceo · C#, .NET, AI and OneStream](../assets/section-heading.svg)](https://alexarceodeveloper.github.io/portfolio/projects/field-assistant-blazor-hybrid/)
+
+[Profile](https://github.com/AlexArceoDeveloper)　·　[Portfolio](https://alexarceodeveloper.github.io/portfolio/#projects)　·　[Project 10](https://alexarceodeveloper.github.io/portfolio/projects/field-assistant-blazor-hybrid/)
+
 # Field Assistant · .NET MAUI Blazor Hybrid
 
 A Windows desktop client for the portfolio's [AI Automation Backend](../08-ai-automation-backend). The application combines a native .NET MAUI host with a reusable Blazor interface, typed HTTP integration and an offline-safe prompt outbox.

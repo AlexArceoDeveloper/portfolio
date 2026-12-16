@@ -1,3 +1,7 @@
+[![Alex Arceo · C#, .NET, AI and OneStream](../assets/section-heading.svg)](https://alexarceodeveloper.github.io/portfolio/projects/agentic-knowledge-hub/)
+
+[Profile](https://github.com/AlexArceoDeveloper)　·　[Portfolio](https://alexarceodeveloper.github.io/portfolio/#projects)　·　[Project 05](https://alexarceodeveloper.github.io/portfolio/projects/agentic-knowledge-hub/)
+
 # Agentic Knowledge Hub
 
 A provider-neutral .NET sample for retrieval-augmented generation, cited answers and allowlisted tool execution.

@@ -8,6 +8,8 @@ Desarrollo APIs con .NET, automatizo procesos con IA y creo informes financieros
 
 ## 12 · OneStream Workspace Assemblies
 
+[![Q1 2026 · Operating result versus budget · €130,600 actual, €117,000 budget, sample data](assets/financial-preview.svg)](https://alexarceodeveloper.github.io/portfolio/projects/onestream-workspace-assemblies/)
+
 [Interactive preview](https://alexarceodeveloper.github.io/portfolio/projects/onestream-workspace-assemblies/) · [Q1 financial report](https://alexarceodeveloper.github.io/portfolio/projects/onestream-workspace-assemblies/flash-2026M3.html) · [Source and tests](12-onestream-workspace-assemblies/) · [Guía en español](12-onestream-workspace-assemblies/docs/es.md)
 
 Why did March beat budget by €6,100? Revenue exceeded plan by €8,500, while operating expenses came in €2,400 above budget. The project shows how the same C# model produces both the monthly result and the €13,600 first-quarter variance using fictional data.

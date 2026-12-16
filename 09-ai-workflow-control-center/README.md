@@ -1,3 +1,7 @@
+[![Alex Arceo · C#, .NET, AI and OneStream](../assets/section-heading.svg)](https://alexarceodeveloper.github.io/portfolio/projects/ai-workflow-control-center/)
+
+[Profile](https://github.com/AlexArceoDeveloper)　·　[Portfolio](https://alexarceodeveloper.github.io/portfolio/#projects)　·　[Project 09](https://alexarceodeveloper.github.io/portfolio/projects/ai-workflow-control-center/)
+
 # AI Workflow Control Center
 
 An ASP.NET Core MVC reference application for planning governed AI-assisted workflows before they reach production systems. It turns a business request into an explainable route, processing stages, control checks and an explicit approval decision.

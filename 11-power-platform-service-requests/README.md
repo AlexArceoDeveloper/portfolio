@@ -1,6 +1,6 @@
-<p align="center">
-  <img src="assets/service-requests-mark.svg" alt="Power Platform Service Requests mark" width="144" />
-</p>
+[![Alex Arceo · C#, .NET, AI and OneStream](../assets/section-heading.svg)](https://alexarceodeveloper.github.io/portfolio/projects/power-platform-service-requests/)
+
+[Profile](https://github.com/AlexArceoDeveloper)　·　[Portfolio](https://alexarceodeveloper.github.io/portfolio/#projects)　·　[Project 11](https://alexarceodeveloper.github.io/portfolio/projects/power-platform-service-requests/)　·　[Architecture](docs/architecture.md)
 
 # Power Platform Service Requests
 

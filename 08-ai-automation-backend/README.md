@@ -1,3 +1,7 @@
+[![Alex Arceo · C#, .NET, AI and OneStream](../assets/section-heading.svg)](https://alexarceodeveloper.github.io/portfolio/projects/ai-automation-backend/)
+
+[Profile](https://github.com/AlexArceoDeveloper)　·　[Portfolio](https://alexarceodeveloper.github.io/portfolio/#projects)　·　[Project 08](https://alexarceodeveloper.github.io/portfolio/projects/ai-automation-backend/)　·　[Architecture](docs/architecture.md)
+
 # AI Automation Backend
 
 A production-oriented reference architecture for secure AI-powered backend services. It combines .NET 10, agent workflows, grounded retrieval, PostgreSQL persistence, JWT security, S3-compatible object storage, OpenTelemetry and a Python model-serving boundary.
