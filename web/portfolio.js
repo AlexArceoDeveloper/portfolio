@@ -10,8 +10,8 @@
       focus: "A C# Workspace Assembly for financial reporting. The standalone demo compares actual and budgeted figures using simulated data.",
       focusEs: "Una Workspace Assembly en C# para informes financieros. La demo compara los resultados reales con el presupuesto a partir de datos simulados.",
       stack: ["C#", "OneStream", "XFBR", "Cube Views", ".NET 10"],
-      architecture: "A service factory in the Default workspace routes requests to XFBR functions and dynamic Cube Views. A separate C# model represents the Actual vs Budget report with typed data.",
-      architectureEs: "Una fábrica de servicios en el espacio de trabajo Default dirige las solicitudes a funciones XFBR y Cube Views dinámicas. Un modelo de C# independiente representa el informe Actual vs Budget con datos tipados.",
+      architecture: "A service factory in the Default workspace routes calls to XFBR, Data Set and Dynamic Cube View services. The data sets and the offline report share the same C# calculations. The native Cube Views read the target cube instead of using sample data.",
+      architectureEs: "Una fábrica de servicios en el workspace Default dirige las llamadas a XFBR, Data Set y Dynamic Cube View. Los conjuntos de datos y el informe independiente comparten los cálculos en C#. Las Cube Views nativas leen el cubo de destino en lugar de usar datos de ejemplo.",
       evidence: "Standalone .NET 10 demo and automated tests",
       evidenceEs: "Demo independiente en .NET 10 y pruebas automatizadas",
       details: {
@@ -19,7 +19,7 @@
         implementation: "The demo runs without OneStream. Compile the native adapters in the target OneStream environment to verify the integration.",
         implementationTitle: "What to check",
         steps: [
-          "Run the demo and compare the simulated Actual and Budget figures.",
+          "Switch from Monthly to Year to date. Operating result beats budget by €6,100 in March and €13,600 over the first quarter.",
           "Review the tests for the reporting logic outside OneStream.",
           "Trace a request by its correlation ID without logging sensitive data."
         ]
@@ -29,7 +29,7 @@
         implementation: "La demo funciona sin OneStream. Para verificar la integración, compila los adaptadores nativos en el entorno de destino de OneStream.",
         implementationTitle: "Qué comprobar",
         steps: [
-          "Ejecuta la demo y compara las cifras simuladas de Actual y Budget.",
+          "Alterna entre Monthly y Year to date. El resultado supera el presupuesto en 6.100 € en marzo y en 13.600 € en el primer trimestre.",
           "Revisa las pruebas de la lógica del informe fuera de OneStream.",
           "Sigue una solicitud por su identificador de correlación sin registrar datos sensibles."
         ]
@@ -180,7 +180,7 @@
               <a class="button" href="${repository}">${t().openRepository}</a>
             </div>
           </div>
-          <img class="portrait" src="${root}/assets/profile-stack.jpg" alt="Alex Arceo" />
+          <div class="portrait"><img src="${root}/assets/profile-stack.jpg" width="1254" height="1254" alt="Alex Arceo" /></div>
         </section>
         <section class="shell section" id="projects">
           <div class="section-head">
