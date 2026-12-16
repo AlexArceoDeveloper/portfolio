@@ -305,7 +305,7 @@
   const copy = {
     en: {
       projects: "Projects",
-      footer: "Personal engineering demonstrations. They are separate from professional employment experience and contain no employer-confidential information, credentials or production data.",
+      footer: "Personal engineering projects with sample data. Explore the source code and tests for each case.",
       exploreProjects: "Explore projects",
       projectCount: `${projects.length} projects`,
       viewSource: "View source and documentation",
@@ -316,11 +316,11 @@
       personal: "Personal engineering demonstration",
       architecture: "Architecture",
       evidence: "Engineering evidence",
-      notice: "This is a personal demonstration project, separate from professional employment experience. It contains no employer-confidential information, credentials or production data."
+      notice: "Independent demonstration using sample data."
     },
     es: {
       projects: "Proyectos",
-      footer: "Demostraciones personales de ingeniería. Son independientes de la experiencia profesional y no contienen información confidencial de empleadores, credenciales ni datos de producción.",
+      footer: "Proyectos personales con datos de ejemplo. Cada caso enlaza al código y a sus pruebas.",
       exploreProjects: "Explorar proyectos",
       projectCount: `${projects.length} proyectos`,
       viewSource: "Ver código y documentación",
@@ -331,7 +331,7 @@
       personal: "Demostración personal de ingeniería",
       architecture: "Arquitectura",
       evidence: "Evidencia de ingeniería",
-      notice: "Este es un proyecto de demostración personal, independiente de la experiencia profesional. No contiene información confidencial de empleadores, credenciales ni datos de producción."
+      notice: "Demostración independiente con datos de ejemplo."
     }
   };
   const initialLanguage = () => {
@@ -384,7 +384,7 @@
     <nav class="nav" aria-label="${tr('Navegación principal','Main navigation')}">
       <a href="${portfolioUrl()}" ${!projectSlug ? 'aria-current="page"' : ''}>${tr("Inicio", "Home")}</a>
       <a href="${portfolioUrl()}#cases">${tr("Casos", "Cases")}</a>
-      <a href="${portfolioUrl()}#experience">${tr("Experiencia", "Experience")}</a>
+      <a href="${portfolioUrl()}#skills">${tr("Conocimientos", "Skills")}</a>
       <a href="${portfolioUrl()}#projects" ${projectSlug ? 'aria-current="page"' : ''}>${t().projects}</a>
     </nav>
     <div class="tools">${contacts()}
@@ -559,7 +559,7 @@
     app.querySelectorAll("[data-case]").forEach(b=>b.setAttribute("aria-pressed", String(b===choice)));
     app.querySelector("#case-body").innerHTML = caseBody();
   });
-  const experience = () => {
+  const skills = () => {
     const areas = [
       {
         title: tr("Backend y datos", "Backend & data"),
@@ -603,21 +603,18 @@
         workflow: true
       }
     ];
-    return `<section class="shell section experience" id="experience" aria-labelledby="experience-title">
-      <div class="career">
-        <p class="eyebrow">${tr("Trayectoria","Background")}</p>
-        <h2 id="experience-title">${tr("Experiencia profesional","Professional experience")}</h2>
+    return `<section class="shell section skills" id="skills" aria-labelledby="skills-title">
+      <div class="approach" id="experience">
+        <p class="eyebrow">${tr("Perfil técnico","Technical profile")}</p>
+        <h2 id="skills-title">${tr("Conocimientos técnicos","Technical skills")}</h2>
         <article>
-          <h3>PwC España</h3>
-          <p class="role-meta">${tr("Especialista · Desde octubre de 2025","Specialist · October 2025 to present")}</p>
-          <p>${tr("Diseño flujos de trabajo con agentes de Copilot Studio y Power Automate para operaciones logísticas. También desarrollo extensiones financieras en C# para implantaciones de OneStream.", "I design logistics workflows with Copilot Studio agents and Power Automate. I also develop C# financial reporting extensions for OneStream implementations.")}</p>
+          <h3>${tr("Contratos entre servicios","Service contracts")}</h3>
+          <p>${tr("Una API debe dejar claro qué acepta, qué devuelve y qué pasa si hay que repetir una petición. La demo de pagos documenta ese contrato con un identificador de operación y una prueba de reintento.", "An API should make clear what it accepts, what it returns and what happens on retry. The payments demo documents that contract with an operation ID and a replay test.")}</p>
         </article>
         <article>
-          <h3>Northern Ireland Housing Executive</h3>
-          <p class="role-meta">${tr("Belfast · Julio de 2022 a agosto de 2025","Belfast · July 2022 to August 2025")}</p>
-          <p>${tr("Desarrollé servicios para la ciudadanía y aplicaciones internas en .NET. Mi trabajo abarcó la integración de sistemas, la gestión de datos con SQL Server, los procesos en segundo plano y las pruebas de despliegue.", "I developed .NET services for residents and internal applications for staff. My work covered systems integration, SQL Server, background processing, testing and deployment.")}</p>
+          <h3>${tr("Reglas que se pueden probar","Testable rules")}</h3>
+          <p>${tr("Separar las reglas de negocio del transporte permite probarlas sin arrancar toda la aplicación. En la demo de telemetría, las pruebas de los umbrales de alerta no necesitan un sensor ni un servidor MQTT.", "Keeping business rules separate from transport makes it possible to test them without running the whole application. The telemetry demo tests its alert thresholds without a sensor or an MQTT broker.")}</p>
         </article>
-        <a class="text-link" href="${linkedIn}">${tr("Ver trayectoria en LinkedIn","View work history on LinkedIn")}${icon("up")}</a>
       </div>
       <div class="areas">
         <p class="eyebrow">${tr("Tecnologías y ejemplos propios","Skills & personal projects")}</p>
@@ -673,7 +670,7 @@
               <p class="eyebrow">${tr("Desarrollador backend · C# y .NET","Backend Developer · C# & .NET")}</p>
               <h1>Alex Arceo<span>.</span></h1>
               <p class="expertise">${tr("Integración de sistemas e IA aplicada", "Systems integration and applied AI")}</p>
-              <p class="intro">${tr("En PwC España diseño la integración de agentes de IA en procesos logísticos. Antes trabajé en Belfast, donde desarrollé servicios en .NET para la gestión de vivienda pública.", "At PwC Spain, I design how AI agents fit into logistics workflows. Previously, I built .NET services for public housing in Belfast, serving residents and staff at the Northern Ireland Housing Executive.")}</p>
+              <p class="intro">${tr("Mi especialidad es el diseño de APIs en C# y la integración de servicios en Azure. En mis proyectos personales exploro qué ocurre cuando se repite un pago, una conexión falla o un agente necesita permiso para actuar.", "I specialise in C# API design and service integration on Azure. My personal projects explore what happens when a payment is retried, a connection drops or an AI agent needs permission to act.")}</p>
               <div class="actions">
                 <a class="button primary" href="#cases">${tr("Ver casos técnicos","View case studies")}${icon('down')}</a>
                 <a class="button" href="#projects">${t().allProjects}${icon('grid')}</a>
@@ -683,7 +680,7 @@
           </div>
         </section>
         ${caseStudies()}
-        ${experience()}
+        ${skills()}
         <section class="shell section" id="projects">
           <div class="section-head">
             <div><p class="eyebrow">Portfolio</p><h2 class="count">${projectCount()}</h2></div>
@@ -737,7 +734,8 @@
   };
   const syncSection = () => {
     if (projectSlug) return;
-    const hash = ["#cases", "#projects", "#experience"].includes(window.location.hash) ? window.location.hash : "";
+    const fragment = window.location.hash === "#experience" ? "#skills" : window.location.hash;
+    const hash = ["#cases", "#projects", "#skills"].includes(fragment) ? fragment : "";
     app.querySelectorAll(".nav a").forEach(link => {
       if (link.hash === hash && link.pathname === new URL(portfolioUrl(), window.location.href).pathname) {
         link.setAttribute("aria-current", hash ? "location" : "page");

@@ -108,13 +108,12 @@ h3 { font-size: 1.32rem; line-height: 1.25; letter-spacing: -.025em; font-weight
 .case-studies article p { color:var(--copy); margin-top:10px; text-wrap:pretty; }
 .case-studies article .case-limit { font-size:.92rem; color:var(--muted); }
 .case-studies .evidence-links { margin:18px 0 0; }
-.career article .role-meta { color:var(--gold); font-size:.9rem; }
-.experience { border-bottom:1px solid var(--line); display:grid; grid-template-columns: .95fr 1.05fr; gap:8%; }
-.career h2 { font-size:clamp(2rem,3.15vw,2.55rem); }
-.career article { margin:25px 0; border-left:2px solid #e6c38280; padding-left:20px; }
-.career h3 { font-size:1.13rem; }
-.career article p,.areas details p { color:var(--copy); font-size:.99rem; text-wrap:pretty; }
-.career article p { margin-top:7px; }
+.skills { border-bottom:1px solid var(--line); display:grid; grid-template-columns: .95fr 1.05fr; gap:8%; }
+.approach h2 { font-size:clamp(2rem,3.15vw,2.55rem); }
+.approach article { margin:25px 0; border-left:2px solid #e6c38280; padding-left:20px; }
+.approach h3 { font-size:1.13rem; }
+.approach article p,.areas details p { color:var(--copy); font-size:.99rem; text-wrap:pretty; }
+.approach article p { margin-top:7px; }
 .areas details { border-bottom:1px solid var(--line); }
 .areas summary { display:flex; align-items:center; justify-content:space-between; gap:12px; cursor:pointer; padding:16px 0; font-size:1.12rem; font-weight:600; letter-spacing:-.02em; list-style:none; }
 .areas summary::-webkit-details-marker { display:none; }
@@ -187,7 +186,7 @@ h3 { font-size: 1.32rem; line-height: 1.25; letter-spacing: -.025em; font-weight
   .hero .button { padding-inline:12px; }
   .hero-inner { grid-template-columns:1.35fr 1fr; }
   .nav { gap:15px; }
-  .experience { gap:5%; }
+  .skills { gap:5%; }
   .topbar { gap:14px; }
   .socials,.tools { gap:13px; }
   .language-switch { padding-left:6px; }
@@ -195,7 +194,7 @@ h3 { font-size: 1.32rem; line-height: 1.25; letter-spacing: -.025em; font-weight
 @media(max-width:760px) {
   .topbar { flex-wrap:wrap; gap:0; padding-top:10px; }
   .nav { order:3; width:100%; justify-content:center; gap:clamp(12px,4vw,36px); padding:12px 0; }
-  .experience { grid-template-columns:1fr; gap:36px; }
+  .skills { grid-template-columns:1fr; gap:36px; }
   .nav a,.filters button { font-size:.875rem; }
   .nav a { min-height:36px; display:inline-flex; align-items:center; }
   .nav a[aria-current]::after { bottom:-5px; }

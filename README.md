@@ -6,7 +6,7 @@ I’m Alex, a **.NET backend developer** specialising in C# APIs, systems integr
 
 **En español:** Desarrollo APIs con C# y ASP.NET Core, integro sistemas en Azure y aplico IA a procesos de negocio. Estos doce proyectos incluyen pagos, telemetría industrial, búsqueda documental y aplicaciones .NET MAUI.
 
-[Design decisions](https://alexarceodeveloper.github.io/portfolio/?lang=en#cases) · [Casos técnicos](https://alexarceodeveloper.github.io/portfolio/?lang=es#cases) · [Experiencia y tecnologías](https://alexarceodeveloper.github.io/portfolio/?lang=es#experience)
+[Design decisions](https://alexarceodeveloper.github.io/portfolio/?lang=en#cases) · [Casos técnicos](https://alexarceodeveloper.github.io/portfolio/?lang=es#cases) · [Technical skills](https://alexarceodeveloper.github.io/portfolio/?lang=en#skills) · [Conocimientos técnicos](https://alexarceodeveloper.github.io/portfolio/?lang=es#skills)
 
 ## Projects
 
