@@ -4,16 +4,15 @@
 
 # ASP.NET Core API
 
-Personal demonstration project for a maintainable REST API using C#, ASP.NET Core, Entity Framework Core, SQL Server, authentication and automated tests.
+A small ASP.NET Core API for creating and retrieving deliveries. It keeps records in memory so you can inspect the HTTP contract without a database or credentials.
 
-## Scope
+## What to check
 
-- Clean architecture boundaries.
-- REST endpoints with validation and error handling.
-- EF Core persistence with SQL Server.
-- xUnit integration and unit tests.
-- OpenAPI documentation.
-- Local container workflow as a learning track.
+- Send a request to `POST /api/deliveries` with a blank name to see a validation error. With a valid name, follow the `Location` header from the 201 response.
+- Retrieve an unknown ID with `GET /api/deliveries/{id}` to check the 404 response.
+- The xUnit integration test covers `GET /health`. The delivery examples above are manual checks.
+
+For persistent data and authentication, see [AI Automation Backend](../08-ai-automation-backend/).
 
 ## Local verification
 

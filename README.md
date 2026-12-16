@@ -1,10 +1,12 @@
-[![Alex Arceo · C#, .NET, AI and OneStream](assets/portfolio-cover.svg)](https://alexarceodeveloper.github.io/portfolio/)
+[![Alex Arceo · Backend Developer · C#, .NET and SQL Server](assets/portfolio-cover.svg)](https://alexarceodeveloper.github.io/portfolio/)
 
 [Portfolio in English](https://alexarceodeveloper.github.io/portfolio/?lang=en) · [Portfolio en español](https://alexarceodeveloper.github.io/portfolio/?lang=es) · [LinkedIn](https://www.linkedin.com/in/alejandro-alfonso-a-028949a7/)
 
-I build .NET APIs, automate workflows with AI, and develop C# Workspace Assemblies for financial reporting in OneStream.
+I’m a **C#/.NET backend developer**. I build ASP.NET Core APIs, automate processes with AI and Power Platform, and develop financial reports in OneStream.
 
-Desarrollo APIs con .NET, automatizo procesos con IA y creo informes financieros en OneStream con Workspace Assemblies en C#.
+Soy **desarrollador backend C#/.NET**. Desarrollo APIs con ASP.NET Core, automatizo procesos con IA y Power Platform y creo informes financieros en OneStream.
+
+[Experience and skills](https://alexarceodeveloper.github.io/portfolio/?lang=en#experience) · [Experiencia y tecnologías](https://alexarceodeveloper.github.io/portfolio/?lang=es#experience)
 
 ## 12 · OneStream Workspace Assemblies
 
@@ -27,20 +29,21 @@ La vista interactiva explica las diferencias entre el resultado y el presupuesto
 | [AI Automation Backend](08-ai-automation-backend) | .NET 10 AI agents, RAG, EF Core/PostgreSQL, Identity/JWT, AWS S3, OpenTelemetry and a Python neural-routing service | Executable .NET and Python tests plus compose topology |
 | [Intelligent Commerce Platform](04-intelligent-commerce-platform) | .NET 10 payments API, PostgreSQL/EF Core persistence, idempotency, signed webhooks, explainable risk rules, Docker and Azure Bicep | Executable domain tests and compose environment |
 | [Agentic Knowledge Hub](05-agentic-knowledge-hub) | Grounded retrieval, pgvector/Qdrant, approval-aware agents, external model integration and Python/.NET evaluation | Executable Python, safety, workflow and retrieval tests |
-| [Blazor Delivery Dashboard](03-blazor-delivery-dashboard) | Blazor UI, API integration and delivery-oriented presentation | Release build in CI |
-| [AI Workflow Integration](02-ai-workflow-integration) | Provider-neutral orchestration, explicit tools and safe outputs | Release build in CI |
-| [ASP.NET Core API](01-aspnet-core-api) | Minimal APIs, validation and integration testing | xUnit API test in CI |
+| [Blazor Delivery Dashboard](03-blazor-delivery-dashboard) | Blazor status cards and progress indicators backed by an in-memory service | Release build in CI |
+| [AI Workflow Integration](02-ai-workflow-integration) | Deduplication and permission checks for workflow tools without executing them | Release build in CI |
+| [ASP.NET Core API](01-aspnet-core-api) | Delivery endpoints, input validation and HTTP responses | xUnit integration test for the health endpoint |
 | [Commerce Companion](06-commerce-companion) | Native .NET MAUI client for the commerce API with validation and safe HTTP boundaries | Windows release build in CI |
 | [Industrial Telemetry Platform](07-industrial-telemetry-platform) | MQTT ingestion, simulated equipment, append-only events and an interactive Blazor operations dashboard | Executable rules and persistence tests |
 
-## Technical focus
+## Technical background
 
-- **C# & .NET:** .NET 10, ASP.NET Core MVC, REST APIs, EF Core, JWT, Blazor, Blazor Hybrid, .NET MAUI
-- **AI:** agents, RAG, model integrations, Python, FastAPI
-- **Business applications:** OneStream Workspace Assemblies, Power Platform
-- **Cloud & data:** Azure, SQL Server, T-SQL, PostgreSQL, AWS S3
-- **Web:** Angular, HTML, CSS, JavaScript, Razor
-- **Infrastructure & telemetry:** Docker, Kubernetes, MQTT, OpenTelemetry, CI/CD
+I work primarily on **C# backend services**. The project table above identifies what is implemented in each demo. My wider experience includes:
+
+- **Backend and data** — .NET and .NET Core, ASP.NET Core/MVC, REST APIs, EF Core, SQL Server, T-SQL, SQL Server Management Studio (SSMS) and PostgreSQL.
+- **Business applications** — C# Workspace Assemblies and dynamic Cube Views in OneStream, Power Apps, Dataverse, Power Automate and Copilot Studio.
+- **AI and analytics** — Python, language models (LLMs), retrieval with citations, Alteryx and Power BI.
+- **Client applications** — .NET MAUI, Blazor, WPF, Telerik, React, Angular, HTML, CSS and JavaScript.
+- **Delivery and tooling** — Azure, IIS, Azure DevOps, GitHub Actions, Git, Docker, Visual Studio, GitHub Copilot and Codex.
 
 ## Quality gates
 

@@ -4,16 +4,13 @@
 
 # Blazor Delivery Dashboard
 
-Personal demonstration project for a Blazor interface connected to a .NET API.
+A Blazor dashboard for comparing the status and progress of sample projects. It uses local data and runs without a separate API.
 
-## Implemented foundation
+## What to check
 
-- Blazor UI with accessible components.
-- API-backed delivery and quality metrics.
-- Authentication boundary and role-aware views.
-- xUnit coverage for the service layer.
-- CI/CD documentation.
-- No production, client or employer data.
+- [DeliveryService.cs](src/DeliveryDashboard/Services/DeliveryService.cs) supplies the sample records through dependency injection.
+- [Home.razor](src/DeliveryDashboard/Components/Pages/Home.razor) turns each record into a status card with a native HTML progress indicator.
+- Change a sample percentage, rebuild and check the matching card. The automated check for this project is a release build.
 
 ## Run locally
 

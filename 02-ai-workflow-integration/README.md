@@ -4,16 +4,15 @@
 
 # AI Workflow Integration
 
-Personal demonstration project showing a safe AI workflow with explicit tool boundaries, validation and traceable outputs.
+This ASP.NET Core API checks which tools a workflow may use. It returns a plan without executing actions or contacting a model.
 
-## Implemented foundation
+## What to check
 
-- ASP.NET Core service layer.
-- AI provider abstraction.
-- Structured tool calls with allowlisted operations.
-- Input validation and failure handling.
-- Prompt and response audit model without storing secrets.
-- Testable orchestration patterns inspired by professional automation work.
+- `POST /api/workflows/run` requires a nonempty objective.
+- The orchestrator removes duplicate tool names without regard to case.
+- The response includes a run ID and the reason each step was approved or blocked.
+
+For example, requesting `jobs.score`, `JOBS.SCORE` and `mail.send` returns one approved scoring step and one blocked email step.
 
 ## Run locally
 
