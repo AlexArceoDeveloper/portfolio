@@ -1,30 +1,24 @@
-![Alex Arceo portfolio banner](assets/portfolio-banner.png)
+[![Alex Arceo · C#, .NET, AI and OneStream](assets/portfolio-cover.svg)](https://alexarceodeveloper.github.io/portfolio/)
 
-<p align="center">
-  <img src="assets/a-sharp-logo.png" alt="A# logo" width="88" />
-</p>
+[Portfolio in English](https://alexarceodeveloper.github.io/portfolio/?lang=en) · [Portfolio en español](https://alexarceodeveloper.github.io/portfolio/?lang=es) · [LinkedIn](https://www.linkedin.com/in/alejandro-alfonso-a-028949a7/)
 
-# Alex Arceo | C#, .NET & AI
+I build .NET APIs, automate workflows with AI, and develop C# Workspace Assemblies for financial reporting in OneStream.
 
-I build APIs and AI agents with .NET. I also work on OneStream implementations and develop Workspace Assemblies in C#.
+Desarrollo APIs con .NET, automatizo procesos con IA y creo informes financieros en OneStream con Workspace Assemblies en C#.
 
-Creo APIs y agentes de IA con .NET. También trabajo en implementaciones de OneStream y desarrollo Workspace Assemblies en C#.
+## 12 · OneStream Workspace Assemblies
 
-## Portfolio website
+[Interactive preview](https://alexarceodeveloper.github.io/portfolio/projects/onestream-workspace-assemblies/) · [Q1 financial report](https://alexarceodeveloper.github.io/portfolio/projects/onestream-workspace-assemblies/flash-2026M3.html) · [Source and tests](12-onestream-workspace-assemblies/) · [Guía en español](12-onestream-workspace-assemblies/docs/es.md)
 
-Explore 12 projects in [English](https://alexarceodeveloper.github.io/portfolio/?lang=en) or [Spanish](https://alexarceodeveloper.github.io/portfolio/?lang=es). Each page explains the architecture and how to verify the project.
+Why did March beat budget by €6,100? Revenue exceeded plan by €8,500, while operating expenses came in €2,400 above budget. The project shows how the same C# model produces both the monthly result and the €13,600 first-quarter variance using fictional data.
 
-**12 · [OneStream Workspace Assemblies](https://alexarceodeveloper.github.io/portfolio/projects/onestream-workspace-assemblies/?lang=en)** · [Ficha en español](https://alexarceodeveloper.github.io/portfolio/projects/onestream-workspace-assemblies/?lang=es)
-
-The standalone .NET 10 demo compares actual results with budget using simulated data. The native adapters must be compiled in the target OneStream environment.
-
-La demo independiente de .NET 10 compara los resultados reales con el presupuesto a partir de datos simulados. Los adaptadores nativos se compilan en el entorno de destino de OneStream.
+La vista interactiva explica las diferencias entre el resultado y el presupuesto. El proyecto incluye la fábrica de servicios del workspace Default, funciones XFBR, vistas dinámicas y pruebas locales. Los adaptadores nativos requieren validación en OneStream.
 
 ## Selected engineering evidence
 
 | Project | What it demonstrates | Verification |
 | --- | --- | --- |
-| [OneStream Workspace Assemblies](https://github.com/AlexArceoDeveloper/OneStream-Workspace-Assemblies) | C# service factory in the Default workspace, XFBR, dynamic Cube Views, typed financial reporting and correlated logging | Standalone .NET 10 demo and tests in the linked repository |
+| [OneStream Workspace Assemblies](12-onestream-workspace-assemblies/) | C# service factory in the Default workspace, XFBR, dynamic Cube Views, typed financial reporting and correlated logging | Standalone .NET 10 demo and tests in this repository |
 | [Field Assistant · Blazor Hybrid](10-field-assistant-blazor-hybrid) | .NET MAUI Blazor Hybrid, typed agent API integration, HTTPS boundaries, transient authentication and an offline-safe outbox | Windows release build plus executable core tests |
 | [AI Workflow Control Center](09-ai-workflow-control-center) | ASP.NET Core MVC, strongly typed Razor views, explainable routing and approval-aware workflow planning | Release build plus executable planning tests |
 | [Power Platform Service Requests](11-power-platform-service-requests) | Power Apps Canvas and Power Fx design, SharePoint list modelling, Power Automate flow design, Copilot Studio triage and source-control-friendly ALM boundaries | Offline schema and secret-safety validation |
@@ -57,7 +51,18 @@ Every public increment is expected to pass:
 
 ## Explore locally
 
-For projects 01–11, follow each project's instructions or run the build and test commands from [the CI workflow](.github/workflows/ci.yml). Project 12 has its own [source, setup instructions and tests](https://github.com/AlexArceoDeveloper/OneStream-Workspace-Assemblies).
+For projects 01–11, follow each project's instructions or run the build and test commands from [the CI workflow](.github/workflows/ci.yml). Project 12 includes the [full library](12-onestream-workspace-assemblies/) as a Git subtree of its [standalone repository](https://github.com/AlexArceoDeveloper/OneStream-Workspace-Assemblies). No additional clone is necessary.
+
+```sh
+dotnet run --project 12-onestream-workspace-assemblies/tests/core -c Release
+dotnet run --project 12-onestream-workspace-assemblies/tests/routing -c Release
+dotnet run --project 12-onestream-workspace-assemblies/demo -c Release -- 2026M3
+dotnet run --project tools/OneStreamPreview -c Release
+```
+
+The demo writes `flash-2026M3.html` to the current directory. The last command prints the January–March series used by the interactive chart in `web/portfolio.js`. The two test projects verify the calculation engine and local routing with test doubles, not a live OneStream instance.
+
+Run `node tools/OneStreamPreview/verify.mjs` with .NET 10 and Node.js 22 to compare the published chart and report with the C# model and verify the project routes.
 
 ## Scope
 

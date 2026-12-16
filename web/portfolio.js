@@ -6,6 +6,7 @@
       number: "12",
       name: "OneStream Workspace Assemblies",
       repository: "https://github.com/AlexArceoDeveloper/OneStream-Workspace-Assemblies",
+      source: "12-onestream-workspace-assemblies",
       demo: "flash-2026M3.html",
       focus: "A C# Workspace Assembly for financial reporting. The standalone demo compares actual and budgeted figures using simulated data.",
       focusEs: "Una Workspace Assembly en C# para informes financieros. La demo compara los resultados reales con el presupuesto a partir de datos simulados.",
@@ -55,26 +56,9 @@
   const copy = {
     en: {
       projects: "Projects",
-      source: "Source on GitHub",
-      explore: "Explore project →",
       footer: "Personal engineering demonstrations. They are separate from professional employment experience and contain no employer-confidential information, credentials or production data.",
-      heroRole: "Software developer",
-      heroTitle: "C#, .NET & AI",
-      heroText: "I build .NET APIs and automate workflows with AI agents. In OneStream implementations, I use C# Workspace Assemblies to build financial reports and dynamic Cube Views.",
       exploreProjects: "Explore projects",
-      openRepository: "Open GitHub repository",
-      selected: "Selected work",
       projectCount: `${projects.length} projects`,
-      selectedText: "Explore each project’s architecture, source code and tests.",
-      principles: "Working principles",
-      professional: "Professional by design",
-      principlesText: "The portfolio favours clear boundaries, testable behaviour and deployable engineering evidence.",
-      verifiable: "Verifiable",
-      verifiableText: "Every increment is expected to build, test or validate through an appropriate local quality gate.",
-      security: "Security-aware",
-      securityText: "Projects avoid credentials, production data and hidden assumptions; integration boundaries are made explicit.",
-      maintainable: "Maintainable",
-      maintainableText: "Readable documentation, focused scope and clear architecture make each demonstration practical to explore.",
       viewSource: "View source and documentation",
       allProjects: "All projects",
       focus: "Focus",
@@ -94,26 +78,9 @@
     },
     es: {
       projects: "Proyectos",
-      source: "Código en GitHub",
-      explore: "Explorar proyecto →",
       footer: "Demostraciones personales de ingeniería. Son independientes de la experiencia profesional y no contienen información confidencial de empleadores, credenciales ni datos de producción.",
-      heroRole: "Desarrollador de software",
-      heroTitle: "C#, .NET e IA",
-      heroText: "Desarrollo APIs con .NET y automatizo procesos con agentes de IA. En las implantaciones de OneStream uso Workspace Assemblies en C# para crear informes financieros y Cube Views dinámicas.",
       exploreProjects: "Explorar proyectos",
-      openRepository: "Abrir repositorio en GitHub",
-      selected: "Trabajo seleccionado",
       projectCount: `${projects.length} proyectos`,
-      selectedText: "Explora la arquitectura, el código y las pruebas de cada proyecto.",
-      principles: "Principios de trabajo",
-      professional: "Profesional por diseño",
-      principlesText: "El portfolio prioriza límites claros, comportamiento verificable y evidencia de ingeniería desplegable.",
-      verifiable: "Verificable",
-      verifiableText: "Cada incremento debe compilar, probarse o validarse mediante un control de calidad local adecuado.",
-      security: "Consciente de la seguridad",
-      securityText: "Los proyectos evitan credenciales, datos de producción y supuestos ocultos; los límites de integración son explícitos.",
-      maintainable: "Mantenible",
-      maintainableText: "Documentación legible, alcance enfocado y arquitectura clara hacen que cada demostración sea práctica de explorar.",
       viewSource: "Ver código y documentación",
       allProjects: "Todos los proyectos",
       focus: "Enfoque",
@@ -147,58 +114,174 @@
   };
   const languageQuery = () => requestedLanguage ? `?lang=${language}` : "";
   const portfolioUrl = () => `${root}/${languageQuery()}`;
-  const languageSelector = () => `<div class="language-switch" aria-label="Language selector"><button class="${language === "en" ? "active" : ""}" type="button" data-language="en">EN</button><button class="${language === "es" ? "active" : ""}" type="button" data-language="es">ES</button></div>`;
-  const header = (source = repository) => `<header class="shell topbar">
-    <a class="brand" href="${portfolioUrl()}"><img src="${root}/assets/a-sharp-logo.png" alt="A#" />Alex Arceo</a>
-    <nav class="nav"><a href="${portfolioUrl()}#projects">${t().projects}</a><a href="${source}">${t().source}</a></nav>
-    ${languageSelector()}
-  </header>`;
-  const projectUrl = (project) => `${root}/projects/${project.slug}/${languageQuery()}`;
+  const oneStream = projects.find(p => p.slug === "onestream-workspace-assemblies");
+  const linkedIn = "https://www.linkedin.com/in/alejandro-alfonso-a-028949a7/";
+  const tr = (es, en) => language === "es" ? es : en;
+  const paths = {
+    up: "M5 19 19 5M6 5h13v13",
+    right: "M4 12h16M13 5l7 7-7 7",
+    down: "M12 3v17m-7-7 7 7 7-7",
+    report: "M4 3h16v18H4zM8 16v-3m4 3V7m4 9v-6",
+    code: "M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18",
+  };
+  const icon = key => `<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[key]}"/></svg>`;
+  const contacts = () => `<div class="socials">
+    <a href="${repository}" aria-label="GitHub" title="GitHub"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.5 11.5 0 0 0-3.63 22.41c.58.1.79-.25.79-.55v-2.14c-3.2.7-3.88-1.36-3.88-1.36-.53-1.33-1.29-1.69-1.29-1.69-1.04-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.02 1.76 2.69 1.26 3.35.96.1-.74.4-1.26.73-1.55-2.55-.29-5.23-1.27-5.23-5.68 0-1.25.45-2.28 1.19-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.09 0 4.42-2.69 5.39-5.25 5.67.42.36.78 1.06.78 2.14v3.16c0 .31.21.66.8.55A11.5 11.5 0 0 0 12 .8Z"/></svg></a>
+    <a href="${linkedIn}" aria-label="LinkedIn" title="LinkedIn"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2Zm1.2 8.3V20h3.4V9.3ZM5.9 4a1.94 1.94 0 1 0 0 3.88A1.94 1.94 0 0 0 5.9 4ZM10 9.3V20h3.3v-5.3c0-1.4.3-2.8 2-2.8s1.8 1.6 1.8 2.9V20h3.3v-5.9c0-2.9-.6-5.1-4-5.1-1.6 0-2.7.9-3.2 1.7V9.3Z"/></svg></a>
+  </div>`;
+
+  const projectUrl = p => `${root}/projects/${p.slug}/${languageQuery()}`;
+  const demoUrl = `${root}/projects/${oneStream.slug}/${oneStream.demo}`;
+  const header = () => `<header class="site-header"><div class="shell topbar">
+    <a class="brand" href="${portfolioUrl()}"><span class="monogram" aria-hidden="true">A<b>#</b></span><span class="brand-name">Alex Arceo</span></a>
+    <nav class="nav" aria-label="${tr('Navegación principal','Main navigation')}">
+      <a href="${portfolioUrl()}" ${!projectSlug ? 'aria-current="page"' : ''}>${tr("Inicio", "Home")}</a>
+      <a href="${projectUrl(oneStream)}" ${projectSlug === oneStream.slug ? 'aria-current="page"' : ''}>OneStream</a>
+      <a href="${portfolioUrl()}#projects" ${projectSlug && projectSlug !== oneStream.slug ? 'aria-current="page"' : ''}>${t().projects}</a>
+    </nav>
+    <div class="tools">${contacts()}
+      <div class="language-switch" role="group" aria-label="${tr('Idioma','Language')}">
+        ${['es','en'].map(code => `<button class="${language === code ? 'active' : ''}" aria-pressed="${language === code}" lang="${code}" type="button" data-language="${code}">${code.toUpperCase()}</button>`).join('<span aria-hidden="true">/</span>')}
+      </div>
+    </div>
+  </div></header>`;
+
+  // Lines sweep behind the portrait, leaving a quiet area for the introduction.
+  const engraving = () => `<svg class="hero-art" viewBox="0 0 960 500" preserveAspectRatio="none" fill="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="wave"><stop stop-color="#93b9ec" stop-opacity="0"/><stop offset=".36" stop-color="#76a4e7" stop-opacity=".38"/><stop offset=".76" stop-color="#96b8e3" stop-opacity=".42"/><stop offset="1" stop-color="#95baf1" stop-opacity=".12"/></linearGradient>
+      <linearGradient id="brass"><stop stop-color="#f8d08e" stop-opacity="0"/><stop offset=".45" stop-color="#f8d08e" stop-opacity=".64"/><stop offset="1" stop-color="#edd7aa" stop-opacity=".28"/></linearGradient>
+    </defs>
+    ${Array.from({length: 34},(_,i) => `<path stroke="url(#wave)" stroke-width=".75" d="M0 ${460+i*2} C305 ${500-i*8}, 372 ${85+i*12}, 648 ${300+i*3} S854 ${20+i*14}, 995 ${66+i*7}"/>`).join('')}
+    ${Array.from({length: 6},(_,i) => `<path stroke="url(#brass)" stroke-width="${i===0?1.5:.65}" d="M0 ${485+i*3} C350 ${445-i*12}, 321 ${145+i*15}, 598 ${300+i*5} S865 ${157+i*6}, 990 ${158+i*3}"/>`).join('')}
+  </svg>`;
+
   const tags = stack => `<div class="tags">${stack.map(item => `<span class="tag">${escape(item)}</span>`).join("")}</div>`;
-  const card = (project) => `<a class="card" href="${projectUrl(project)}">
-    <span class="number">${language === "es" ? "PROYECTO" : "PROJECT"} ${project.number}</span>
-    <h3>${escape(project.name)}</h3>
-    <p>${escape(language === "es" ? project.focusEs : project.focus)}</p>
-    ${tags(project.stack)}
-    <span class="card-link">${t().explore}</span>
-  </a>`;
-  const footer = () => `<footer class="footer"><div class="shell">${t().footer}</div></footer>`;
+  const footer = () => `<footer class="footer"><div class="shell"><p>${t().footer}</p>${contacts()}</div></footer>`;
+
+  // Generated from the project 12 C# model by tools/OneStreamPreview.
+  const results = [{"period":"2026M1","monthly":{"actual":46100,"budget":36500},"ytd":{"actual":46100,"budget":36500}},{"period":"2026M2","monthly":{"actual":36900,"budget":39000},"ytd":{"actual":83000,"budget":75500}},{"period":"2026M3","monthly":{"actual":47600,"budget":41500},"ytd":{"actual":130600,"budget":117000}}];
+  let view = "monthly";
+  let selected = results.length - 1;
+  const money = n => new Intl.NumberFormat(tr("es-ES","en-IE"), {style:"currency",currency:"EUR", useGrouping:"always", maximumFractionDigits:0}).format(n);
+  function chart() {
+    const months = tr(["Ene", "Feb", "Mar"], ["Jan", "Feb", "Mar"]);
+    const period = i => view === "monthly" || i === 0 ? months[i] : months[0] + "–" + months[i];
+    const {actual,budget} = results[selected][view];
+    const scale = Math.max(...results.flatMap(r => [r[view].actual, r[view].budget]));
+    const variance = actual - budget;
+    const label = tr("Resultado operativo","Operating result");
+    const plan = tr("Presupuesto","Budget");
+    const actualText = tr("Real","Actual");
+    const summary = i => `${period(i)}: ${actualText} ${money(results[i][view].actual)}, ${plan} ${money(results[i][view].budget)}`;
+    return `<section class="financial" aria-label="${label}">
+      <div class="chart-head">
+        <h3>${icon('report')}${label}</h3>
+        <div class="periods" role="group" aria-label="${tr('Período','Reporting period')}">
+          <button type="button" data-view="monthly" aria-pressed="${view==='monthly'}">${tr("Mensual","Monthly")}</button>
+          <button type="button" data-view="ytd" aria-pressed="${view==='ytd'}">${tr("Acumulado","YTD")}</button>
+        </div>
+      </div>
+      <div class="plot">
+        <div class="amount" aria-live="polite" aria-atomic="true">
+          <span>${period(selected)} 2026</span>
+          <strong>${money(actual)}</strong>
+          <small>${plan}: ${money(budget)}</small>
+          <b class="${variance < 0 ? "negative" : ""}">${variance>0 ? "+" : ""}${money(variance)}</b>
+        </div>
+        <div class="bars" role="group" aria-label="${tr('Selecciona el mes','Select month')}">
+          ${results.map((r,i) => `<button type="button" data-month="${i}" aria-pressed="${i===selected}" aria-label="${summary(i)}" title="${summary(i)}">
+            <span class="column-pair"><i style="height:${100*r[view].actual/scale}%"></i><i style="height:${100*r[view].budget/scale}%"></i></span>
+            <span>${months[i]}</span></button>`).join("")}
+        </div>
+      </div>
+      <div class="chart-meta"><span>${tr("Datos ficticios","Sample data")} · EUR</span><div><span>${actualText}</span><span>${plan}</span></div></div>
+    </section>`;
+  }
+  app.addEventListener("click", event => {
+    const trigger = event.target.closest("[data-view], [data-month]");
+    if (!trigger) return;
+    if (trigger.dataset.view) view = trigger.dataset.view;
+    else selected = Number(trigger.dataset.month);
+    const panel = trigger.closest(".preview");
+    const query = trigger.dataset.view ? `[data-view="${view}"]` : `[data-month="${selected}"]`;
+    panel.innerHTML = chart();
+    panel.querySelector(query).focus({preventScroll:true});
+  });
+
+  function spotlight(detail = false) {
+    const title = detail ? 'h1' : 'h2';
+    const name = `OneStream <span>Workspace Assemblies</span>`;
+    return `<section class="spotlight" id="onestream"><div class="shell feature-inner">
+      <div>
+        <p class="eyebrow">${detail ? tr("Proyecto 12 · Finanzas","Project 12 · Finance") : tr("Proyecto destacado","Featured project")}</p>
+        <${title}>${detail ? name : `<a href="${projectUrl(oneStream)}">${name}</a>`}</${title}>
+        <p class="intro">${tr("Informes financieros en C# y Cube Views dinámicas. Compara el resultado operativo con el presupuesto mes a mes o en el acumulado del trimestre.", "C# financial reports and dynamic Cube Views. Compare operating results with budget by month or across the first quarter.")}</p>
+        <div class="actions">
+          <a class="button" href="${demoUrl}">${tr("Informe T1","Q1 report")}${icon('up')}</a>
+          <a class="text-link" href="${detail?oneStream.repository:projectUrl(oneStream)}">${detail ? tr("Ver código", "Source code") : tr("Ver proyecto","View project")}${icon('right')}</a>
+          ${detail ? "" : `<a class="text-link source" href="${oneStream.repository}">${icon("code")}${tr("Código","Code")}</a>`}
+        </div>
+      </div>
+      <div class="preview">${chart()}</div>
+    </div></section>`;
+  }
+  const categories = [
+    {name:["Todos","All"], ids:projects.map(p=>p.number)},
+    {name:["Finanzas","Finance"], ids:["12","04","06"]},
+    {name:["IA y automatización","AI & automation"], ids:["02","05","08","09","10","11"]},
+    {name:["APIs y datos","APIs & data"], ids:["01","03","04","05","07","08"]}
+  ];
+  let filter = 0;
+  const projectCount = () => filter === 0 ? t().projectCount : tr(
+    `${categories[filter].ids.length} de ${projects.length} proyectos`,
+    `${categories[filter].ids.length} of ${projects.length} projects`
+  );
+  const catalog = () => projects.filter(p=>categories[filter].ids.includes(p.number)).map(p=>`<a class="card" href="${projectUrl(p)}">
+    <span class="number">${p.number} ${icon('up')}</span>
+    <h3>${escape(p.name)}</h3>
+    <p>${escape(tr(p.focusEs,p.focus))}</p>
+    ${tags(p.stack)}
+  </a>`).join("");
+  app.addEventListener("click", event => {
+    const control = event.target.closest("[data-filter]");
+    if (!control) return;
+    filter = Number(control.dataset.filter);
+    app.querySelector(".count").textContent = projectCount();
+    app.querySelectorAll("[data-filter]").forEach(b=>b.setAttribute("aria-pressed", String(b===control)));
+    app.querySelector(".project-grid").innerHTML = catalog();
+  });
 
   const render = () => {
     document.documentElement.lang = language;
     document.title = language === "es" ? "Alex Arceo | Portfolio de ingeniería" : "Alex Arceo | Engineering Portfolio";
     if (!projectSlug) {
       app.innerHTML = `${header()}
-        <section class="shell hero">
-          <div class="hero-copy">
-            <p class="eyebrow">Alex Arceo · ${t().heroRole}</p>
-            <h1>${escape(t().heroTitle)}</h1>
-            <p>${t().heroText}</p>
-            ${tags(["ASP.NET Core", "Azure", "SQL Server", "Copilot Studio", "OneStream"])}
-            <div class="actions">
-              <a class="button primary" href="#projects">${t().exploreProjects}</a>
-              <a class="button" href="${repository}">${t().openRepository}</a>
+        <section class="hero">
+          ${engraving()}
+          <div class="shell hero-inner">
+            <div class="hero-copy">
+              <p class="eyebrow">${tr("Ingeniería de software","Software engineering")}</p>
+              <h1>Alex Arceo<span>.</span></h1>
+              <p class="expertise">C#<i></i>.NET<i></i>${tr("IA","AI")}<i></i>OneStream</p>
+              <p class="intro">${tr("Desarrollo APIs con .NET, automatizo procesos con IA y creo informes financieros en OneStream con C#.", "I build .NET APIs, automate workflows with AI and develop financial reports in OneStream with C#.")}</p>
+              <div class="actions">
+                <a class="button primary" href="#projects">${t().exploreProjects}${icon('down')}</a>
+                <a class="button" href="#onestream">${tr("Ver OneStream","Explore OneStream")}${icon('right')}</a>
+              </div>
             </div>
+            <div class="portrait"><span class="crop"><img src="${root}/assets/profile-stack.jpg?v=7df69a9" width="1254" height="1254" alt="Alex Arceo" /></span></div>
           </div>
-          <div class="portrait"><img src="${root}/assets/profile-stack.jpg" width="1254" height="1254" alt="Alex Arceo" /></div>
         </section>
+        ${spotlight()}
         <section class="shell section" id="projects">
           <div class="section-head">
-            <div><p class="eyebrow">${t().selected}</p><h2>${t().projectCount}</h2></div>
-            <p>${t().selectedText}</p>
+            <div><p class="eyebrow">Portfolio</p><h2 class="count">${projectCount()}</h2></div>
+            <div class="filters" role="group" aria-label="${tr('Filtrar proyectos', 'Filter projects')}">
+              ${categories.map((c,i)=>`<button type="button" data-filter="${i}" aria-pressed="${filter===i}">${tr(...c.name)}</button>`).join("")}
+            </div>
           </div>
-          <div class="project-grid">${projects.map(card).join("")}</div>
-        </section>
-        <section class="shell section">
-          <div class="section-head">
-            <div><p class="eyebrow">${t().principles}</p><h2>${t().professional}</h2></div>
-            <p>${t().principlesText}</p>
-          </div>
-          <div class="principles">
-            <article class="principle"><h3>${t().verifiable}</h3><p>${t().verifiableText}</p></article>
-            <article class="principle"><h3>${t().security}</h3><p>${t().securityText}</p></article>
-            <article class="principle"><h3>${t().maintainable}</h3><p>${t().maintainableText}</p></article>
-          </div>
+          <div class="project-grid" aria-live="polite">${catalog()}</div>
         </section>${footer()}`;
       bindLanguageSelector();
       return;
@@ -206,7 +289,7 @@
 
     const project = projects.find(item => item.slug === projectSlug);
     if (!project) { window.location.replace(`${root}/`); return; }
-    const projectLogo = project.logo ? `${root}/${project.source}/${project.logo}` : `${root}/assets/a-sharp-logo.png`;
+    const projectLogo = project.logo ? `<img class="project-mark" src="${root}/${project.source}/${project.logo}" alt="">` : `<span class="project-mark" aria-hidden="true">${project.number}</span>`;
     document.title = `${project.name} | Alex Arceo`;
     const sourceUrl = project.repository || `${repository}/tree/main/${project.source}`;
     const focus = language === "es" ? project.focusEs : project.focus;
@@ -214,21 +297,20 @@
     const evidence = language === "es" ? project.evidenceEs : project.evidence;
     const details = (language === "es" ? project.detailsEs : project.details) || t();
     const steps = details.steps || [t().read, t().review, t().history];
-    app.innerHTML = `${header(project.repository)}
-      <section class="shell project-hero">
+    app.innerHTML = `${header()}
+      ${project === oneStream ? spotlight(true) : `<section class="shell project-hero">
         <div>
           <p class="eyebrow">${language === "es" ? "Proyecto" : "Project"} ${project.number}</p>
           <h1>${escape(project.name)}</h1>
           <p class="intro">${escape(focus)}</p>
           <div class="actions">
             <a class="button primary" href="${sourceUrl}">${t().viewSource}</a>
-            ${project.demo ? `<a class="button" href="${project.demo}">${language === "es" ? "Ver informe de ejemplo" : "View sample report"}</a>` : ""}
             <a class="button" href="${portfolioUrl()}#projects">${t().allProjects}</a>
           </div>
         </div>
-        <img class="project-mark" src="${projectLogo}" alt="${escape(project.name)} mark" />
-      </section>
-      <section class="shell section">
+        ${projectLogo}
+      </section>`}
+      <section class="shell facts-area">
         <div class="facts">
           <article class="fact"><strong>${t().focus}</strong><span>${escape(project.stack.join(" · "))}</span></article>
           <article class="fact"><strong>${t().verification}</strong><span>${escape(evidence)}</span></article>
@@ -249,6 +331,7 @@
           <div class="actions"><a class="button primary" href="${sourceUrl}">${t().openProject}</a></div>
         </div>
       </section>
+      ${project === oneStream ? `<div class="shell paths"><a href="${repository}/tree/main/${oneStream.source}">${tr("Proyecto 12 en el portfolio","Project 12 in the portfolio")} ${icon("up")}</a><a href="${oneStream.repository}/blob/main/workspace/WsAssemblyFactory.cs">WsAssemblyFactory.cs ${icon("up")}</a><a href="${oneStream.repository}/blob/main/docs/dynamic-views.md">Dynamic Cube Views ${icon("up")}</a><a href="${portfolioUrl()}#projects">${t().allProjects} ${icon("right")}</a></div>` : ""}
       <section class="shell"><div class="notice">${t().notice}</div></section>${footer()}`;
     bindLanguageSelector();
   };

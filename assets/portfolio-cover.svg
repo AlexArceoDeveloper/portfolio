@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="250" viewBox="0 0 1160 250" role="img" aria-labelledby="name">
+  <title id="name">Alex Arceo · C#, .NET, AI and OneStream</title>
+  <defs>
+    <linearGradient id="navy">
+      <stop stop-color="#081629"/><stop offset=".58" stop-color="#102846"/><stop offset="1" stop-color="#303b4a"/>
+    </linearGradient>
+    <linearGradient id="ink">
+      <stop stop-color="#7eabed" stop-opacity="0"/><stop offset=".36" stop-color="#7eabed" stop-opacity=".45"/><stop offset="1" stop-color="#e6c382"/>
+    </linearGradient>
+    <path id="curve" d="M398 239C630 212 688 -25 882 112S1095 100 1176 28" stroke="url(#ink)" fill="none"/>
+    <g id="band">
+      <use href="#curve"/><use href="#curve" y="5"/><use href="#curve" y="10"/><use href="#curve" y="15"/>
+    </g>
+  </defs>
+  <rect width="1160" height="250" rx="14" fill="url(#navy)"/>
+  <g stroke-width="1" opacity=".65">
+    <use href="#band"/><use href="#band" y="20"/><use href="#band" y="40"/><use href="#band" y="60"/>
+  </g>
+  <path d="M470 270C740 107 699 48 901 157S1118 54 1170 56" stroke="url(#ink)" stroke-width="2" fill="none"/>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#fafcff">
+    <path stroke="#e6c382" stroke-width="2" d="M58 54h34"/>
+    <text x="109" y="59" font-size="15" font-weight="600" letter-spacing="3.2" fill="#e6c382">SOFTWARE ENGINEERING</text>
+    <text x="54" y="140" font-size="74" font-weight="700" letter-spacing="-3">Alex Arceo<tspan fill="#e6c382">.</tspan></text>
+    <text x="58" y="195" font-size="26" letter-spacing=".5">C#   ·   .NET   ·   AI   ·   OneStream</text>
+  </g>
+</svg>
