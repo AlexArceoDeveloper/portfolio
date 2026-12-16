@@ -373,7 +373,7 @@
   };
   const icon = key => `<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[key]}"/></svg>`;
   const contacts = () => `<div class="socials">
-    <a href="${repository}" aria-label="GitHub" title="GitHub"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.5 11.5 0 0 0-3.63 22.41c.58.1.79-.25.79-.55v-2.14c-3.2.7-3.88-1.36-3.88-1.36-.53-1.33-1.29-1.69-1.29-1.69-1.04-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.02 1.76 2.69 1.26 3.35.96.1-.74.4-1.26.73-1.55-2.55-.29-5.23-1.27-5.23-5.68 0-1.25.45-2.28 1.19-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.09 0 4.42-2.69 5.39-5.25 5.67.42.36.78 1.06.78 2.14v3.16c0 .31.21.66.8.55A11.5 11.5 0 0 0 12 .8Z"/></svg></a>
+    <a href="https://github.com/AlexArceoDeveloper" aria-label="GitHub" title="GitHub"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.5 11.5 0 0 0-3.63 22.41c.58.1.79-.25.79-.55v-2.14c-3.2.7-3.88-1.36-3.88-1.36-.53-1.33-1.29-1.69-1.29-1.69-1.04-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.02 1.76 2.69 1.26 3.35.96.1-.74.4-1.26.73-1.55-2.55-.29-5.23-1.27-5.23-5.68 0-1.25.45-2.28 1.19-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.09 0 4.42-2.69 5.39-5.25 5.67.42.36.78 1.06.78 2.14v3.16c0 .31.21.66.8.55A11.5 11.5 0 0 0 12 .8Z"/></svg></a>
     <a href="${linkedIn}" aria-label="LinkedIn" title="LinkedIn"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2Zm1.2 8.3V20h3.4V9.3ZM5.9 4a1.94 1.94 0 1 0 0 3.88A1.94 1.94 0 0 0 5.9 4ZM10 9.3V20h3.3v-5.3c0-1.4.3-2.8 2-2.8s1.8 1.6 1.8 2.9V20h3.3v-5.9c0-2.9-.6-5.1-4-5.1-1.6 0-2.7.9-3.2 1.7V9.3Z"/></svg></a>
   </div>`;
 
@@ -513,6 +513,66 @@
       </a>
     </nav>`;
   }
+  // Each case links to the decision in the source and to an executable check.
+  const cases = [
+    {
+      id: "04", label: ["API de pagos","Payments API"],
+      title: ["Reintentos sin pagos duplicados", "Retrying a payment without creating a duplicate"],
+      decision: ["Si se pierde la respuesta de un pago, el cliente puede repetir la petición con la misma clave de idempotencia. La API devuelve el identificador original en lugar de crear otro pago.",
+                 "If a client loses a payment response, it can retry with the same idempotency key. The API returns the original payment ID instead of creating another payment."],
+      boundary: ["La demo compara la clave, no el importe. En producción comprobaría también el contenido de la petición para detectar conflictos.",
+                 "The demo checks the key, not the amount. In production I would also compare request payloads to detect conflicts."],
+      code: "src/Commerce.Api/CommerceDomain.cs#L136", test: "tests/Commerce.Domain.Tests/Program.cs#L36"
+    },
+    {
+      id: "08", label: ["Agentes de IA","AI agents"],
+      title: ["Qué puede decidir un agente", "Where an agent’s authority ends"],
+      decision: ["La política de permisos vive en el backend, fuera del modelo. Consultar documentos está permitido, enviar un aviso externo requiere aprobación y borrar datos está bloqueado.",
+                 "The backend owns the permission policy, independently of the model. Document lookup is allowed, an external notification needs approval, and deletion is blocked."],
+      boundary: ["La prueba verifica las tres decisiones sin enviar avisos ni modificar datos externos.",
+                 "The test checks all three decisions without sending notifications or changing external data."],
+      code: "src/AiAutomation.Api/Domain.cs#L74", test: "tests/AiAutomation.Tests/Program.cs#L19"
+    },
+    {
+      id: "12", label: ["OneStream","OneStream"],
+      title: ["Una regla de cálculo para dos informes", "One calculation for two reporting channels"],
+      decision: ["El informe HTML y el servicio de datos de OneStream comparten el mismo núcleo en C#. Para el acumulado, el cálculo suma los importes antes de obtener los porcentajes, en vez de promediar los porcentajes mensuales.",
+                 "The HTML report and OneStream data service share a C# calculation engine. It calculates year-to-date percentages from the underlying totals rather than averaging monthly percentages."],
+      boundary: ["La prueba local usa datos ficticios y dobles de prueba. No requiere una instancia de OneStream.",
+                 "The local test uses sample data and test doubles. It runs without a OneStream instance."],
+      code: "src/ReportingCore.cs#L49", test: "tests/routing/Program.cs#L33"
+    }
+  ];
+  let activeCase = cases[0];
+  const caseBody = () => {
+    const item = projects.find(p => p.number === activeCase.id);
+    const base = `${repository}/blob/main/${item.source}/`;
+    return `<h3>${tr(...activeCase.title)}</h3>
+      <p>${tr(...activeCase.decision)}</p>
+      <p class="case-limit">${tr(...activeCase.boundary)}</p>
+      <div class="evidence-links">
+        <a href="${projectUrl(item)}">${tr('Ver proyecto','View project')}${icon('right')}</a>
+        <a href="${base}${activeCase.code}">${tr('Código C#','C# source')}${icon('code')}</a>
+        <a href="${base}${activeCase.test}">${tr('Prueba automatizada','Automated test')}${icon('up')}</a>
+      </div>`;
+  };
+  const caseStudies = () => `<section class="shell case-studies" id="cases" aria-labelledby="case-title">
+    <div>
+      <p class="eyebrow">${tr("Proyectos propios", "Personal projects")}</p>
+      <h2 id="case-title">${tr("Decisiones de diseño","Design decisions")}</h2>
+      <div class="case-options" role="group" aria-labelledby="case-title">
+        ${cases.map(c=>`<button type="button" aria-controls="case-body" data-case="${c.id}" aria-pressed="${c === activeCase}">${tr(...c.label)}</button>`).join("")}
+      </div>
+    </div>
+    <article id="case-body" aria-live="polite">${caseBody()}</article>
+  </section>`;
+  app.addEventListener("click", event => {
+    const choice = event.target.closest("[data-case]");
+    if (!choice) return;
+    activeCase = cases.find(c => c.id === choice.dataset.case);
+    app.querySelectorAll("[data-case]").forEach(b=>b.setAttribute("aria-pressed", String(b===choice)));
+    app.querySelector("#case-body").innerHTML = caseBody();
+  });
   const experience = () => {
     const areas = [
       {
@@ -563,11 +623,13 @@
         <h2 id="experience-title">${tr("Experiencia profesional","Professional experience")}</h2>
         <article>
           <h3>PwC España</h3>
-          <p>${tr("Automatizo procesos logísticos con Power Automate y Copilot Studio. En las implantaciones de OneStream desarrollo informes financieros con C#.", "I automate logistics workflows with Power Automate and Copilot Studio. On OneStream implementations, I develop financial reports in C#.")}</p>
+          <p class="role-meta">${tr("Especialista · Desde octubre de 2025","Specialist · October 2025 to present")}</p>
+          <p>${tr("En logística, diseño la coordinación entre agentes de Copilot Studio y flujos de Power Automate. En proyectos de implantación de OneStream, desarrollo y mantengo Workspace Assemblies en C# para informes financieros.", "In logistics, I design how Copilot Studio agents work with Power Automate flows. On OneStream implementations, I develop and maintain C# Workspace Assemblies for financial reporting.")}</p>
         </article>
         <article>
           <h3>Northern Ireland Housing Executive</h3>
-          <p>${tr("Desarrollé aplicaciones internas y servicios para la ciudadanía, desde las integraciones y los procesos en segundo plano hasta las pruebas y el despliegue.", "I developed internal applications and public services, from integrations and background jobs to testing and deployment.")}</p>
+          <p class="role-meta">${tr("Belfast · Julio de 2022 a agosto de 2025","Belfast · July 2022 to August 2025")}</p>
+          <p>${tr("Desarrollé servicios para la ciudadanía y aplicaciones internas en .NET. Mi trabajo abarcó la integración de sistemas, la gestión de datos con SQL Server, los procesos en segundo plano y las pruebas de despliegue.", "I developed .NET services for residents and internal applications for staff. My work covered systems integration, SQL Server, background processing, testing and deployment.")}</p>
         </article>
         <a class="text-link" href="${linkedIn}">${tr("Ver trayectoria en LinkedIn","View work history on LinkedIn")}${icon("up")}</a>
       </div>
@@ -613,25 +675,26 @@
 
   const render = () => {
     document.documentElement.lang = language;
-    document.title = tr("Alex Arceo | Desarrollador backend C# y .NET", "Alex Arceo | C# & .NET Backend Developer");
+    document.title = tr("Alex Arceo | Desarrollador backend sénior C# y .NET", "Alex Arceo | Senior .NET Backend Developer");
     if (!projectSlug) {
       app.innerHTML = `${header()}
         <section class="hero">
           ${engraving()}
           <div class="shell hero-inner">
             <div class="hero-copy">
-              <p class="eyebrow">${tr("Desarrollador backend","Backend Developer")}</p>
+              <p class="eyebrow">${tr("Desarrollador backend sénior","Senior Backend Developer")}</p>
               <h1>Alex Arceo<span>.</span></h1>
-              <p class="expertise">C#<i></i>.NET<i></i>SQL Server</p>
-              <p class="intro">${tr("Desarrollo APIs con ASP.NET Core, automatizo procesos con IA y Power Platform y creo informes financieros en OneStream con C#.", "I build APIs with ASP.NET Core, automate workflows with AI and Power Platform, and develop financial reports in OneStream with C#.")}</p>
+              <p class="expertise">${tr("Arquitectura .NET e integración de sistemas", ".NET architecture and systems integration")}</p>
+              <p class="intro">${tr("En PwC España diseño cómo se coordinan los agentes de IA en operaciones logísticas. En las implantaciones de OneStream, traduzco las reglas de cálculo financiero a componentes reutilizables en C#.", "At PwC Spain, I design how AI agents work together in logistics operations. For OneStream implementations, I translate financial reporting rules into reusable C# components.")}</p>
               <div class="actions">
-                <a class="button primary" href="#projects">${t().exploreProjects}${icon('down')}</a>
-                <a class="button" href="#experience">${tr("Mi experiencia","My experience")}${icon('down')}</a>
+                <a class="button primary" href="#cases">${tr("Ver casos técnicos","View case studies")}${icon('down')}</a>
+                <a class="button" href="#projects">${t().allProjects}${icon('grid')}</a>
               </div>
             </div>
             <div class="portrait"><span class="crop"><img src="${root}/assets/profile-stack.jpg?v=7df69a9" width="1254" height="1254" alt="Alex Arceo" /></span></div>
           </div>
         </section>
+        ${caseStudies()}
         ${experience()}
         ${spotlight()}
         <section class="shell section" id="projects">

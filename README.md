@@ -1,12 +1,12 @@
-[![Alex Arceo · Backend Developer · C#, .NET and SQL Server](assets/portfolio-cover.svg)](https://alexarceodeveloper.github.io/portfolio/)
+[![Alex Arceo · Senior .NET Backend Developer · Systems integration, AI and OneStream](assets/portfolio-cover.svg)](https://alexarceodeveloper.github.io/portfolio/)
 
 [Portfolio in English](https://alexarceodeveloper.github.io/portfolio/?lang=en) · [Portfolio en español](https://alexarceodeveloper.github.io/portfolio/?lang=es) · [LinkedIn](https://www.linkedin.com/in/alejandro-alfonso-a-028949a7/)
 
-I’m a **C#/.NET backend developer**. I build ASP.NET Core APIs, automate processes with AI and Power Platform, and develop financial reports in OneStream.
+**Senior .NET Backend Developer** focused on systems integration, AI orchestration and financial reporting. The examples below show how I handle payment retries, enforce agent permissions and keep OneStream calculations consistent across reports.
 
-Soy **desarrollador backend C#/.NET**. Desarrollo APIs con ASP.NET Core, automatizo procesos con IA y Power Platform y creo informes financieros en OneStream.
+**Desarrollador backend sénior** especializado en integración de sistemas con C# y .NET. Los casos técnicos muestran cómo resuelvo los reintentos de pago, los permisos de los agentes de IA y la coherencia de los cálculos financieros en OneStream.
 
-[Experience and skills](https://alexarceodeveloper.github.io/portfolio/?lang=en#experience) · [Experiencia y tecnologías](https://alexarceodeveloper.github.io/portfolio/?lang=es#experience)
+[Design decisions](https://alexarceodeveloper.github.io/portfolio/?lang=en#cases) · [Casos técnicos](https://alexarceodeveloper.github.io/portfolio/?lang=es#cases) · [Experiencia y tecnologías](https://alexarceodeveloper.github.io/portfolio/?lang=es#experience)
 
 ## 12 · OneStream Workspace Assemblies
 

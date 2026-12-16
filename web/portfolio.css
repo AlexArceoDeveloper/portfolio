@@ -53,7 +53,7 @@ h3 { font-size: 1.32rem; line-height: 1.25; letter-spacing: -.025em; font-weight
 .eyebrow::before { content:""; width:34px; height:1px; background:var(--gold); }
 .hero h1 span { color:var(--gold); }
 .expertise { margin: 14px 0 18px; font-size:clamp(1.25rem,2.1vw,1.7rem); font-weight:500; line-height:1.35; letter-spacing:-.02em; }
-.expertise i { display:inline-block; width:4px; height:4px; background:var(--gold); border-radius:50%; margin:0 .55em; vertical-align:middle; }
+.hero-copy .intro { max-width:60ch; }
 .intro { font-size:clamp(1rem,1.36vw,1.12rem); max-width: 56ch; color:var(--copy); line-height:1.62; text-wrap:pretty; }
 .actions { gap:14px; flex-wrap:wrap; margin-top:28px; }
 .button, .text-link, .project-link { gap:10px; font-size:.95rem; line-height:1.35; font-weight:600; }
@@ -105,6 +105,17 @@ h3 { font-size: 1.32rem; line-height: 1.25; letter-spacing: -.025em; font-weight
 .chart-meta div span+span::before { background:var(--gold); }
 
 .section { padding-block: 74px; }
+.case-studies { display:grid; grid-template-columns: minmax(0, .85fr) minmax(0,1.35fr); gap:6%; padding-block: clamp(40px,4vw,60px); border-bottom:1px solid var(--line); }
+.case-studies h2 { font-size:clamp(2rem,3vw,2.55rem); }
+.case-options { display:flex; flex-wrap:wrap; gap:4px 18px; margin-top:22px; }
+.case-options button { border-bottom:2px solid transparent; font-size:.94rem; padding:7px 0; color:var(--copy); font-weight:550; }
+.case-options button[aria-pressed=true] { border-color:var(--gold); color:var(--gold); }
+.case-options button:hover { color:var(--gold); }
+.case-studies article { border-left:1px solid var(--line); padding-left:clamp(25px,4vw,56px); }
+.case-studies article p { color:var(--copy); margin-top:10px; text-wrap:pretty; }
+.case-studies article .case-limit { font-size:.92rem; color:var(--muted); }
+.case-studies .evidence-links { margin:18px 0 0; }
+.career article .role-meta { color:var(--gold); font-size:.9rem; }
 .experience { display:grid; grid-template-columns: .95fr 1.05fr; gap:8%; }
 .career h2 { font-size:clamp(2rem,3.15vw,2.55rem); }
 .career article { margin:25px 0; border-left:2px solid #e6c38280; padding-left:20px; }
@@ -172,6 +183,9 @@ h3 { font-size: 1.32rem; line-height: 1.25; letter-spacing: -.025em; font-weight
   .button,.text-link { font-size:.9rem; }
 }
 @media(max-width:940px) {
+  .case-studies { grid-template-columns:1fr; gap:26px; }
+  .case-studies article { padding-left:0; border-left:0; }
+  .case-options { margin-top:14px; }
   .feature-inner,.project-hero.with-preview,.details { grid-template-columns:1fr; gap:32px; }
   .feature-inner,.with-preview { width:min(680px,90%); padding-block:46px; }
   .feature-inner h2 span { display:inline; }
@@ -242,6 +256,9 @@ h3 { font-size: 1.32rem; line-height: 1.25; letter-spacing: -.025em; font-weight
   .feature-inner .actions .text-link { padding:7px 0; }
 }
 @media(max-width:410px) {
+  .case-options { gap:3px 12px; }
+  .case-options button { font-size:.83rem; }
+  .hero-copy .eyebrow { font-size:.7rem; letter-spacing:.11em; }
   .hero .button { font-size:.84rem; padding-inline:10px; gap:6px; }
   .feature-inner .actions { gap:0 15px; }
   .feature-inner .button { padding-inline:10px; }
