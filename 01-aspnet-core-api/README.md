@@ -1,4 +1,4 @@
-[![Alex Arceo · C#, .NET, AI and OneStream](../assets/section-heading.svg)](https://alexarceodeveloper.github.io/portfolio/projects/aspnet-core-api/)
+[![Alex Arceo · .NET Backend Developer · Systems integration and applied AI](../assets/section-heading.svg)](https://alexarceodeveloper.github.io/portfolio/projects/aspnet-core-api/)
 
 [Profile](https://github.com/AlexArceoDeveloper)　·　[Portfolio](https://alexarceodeveloper.github.io/portfolio/#projects)　·　[Project 01](https://alexarceodeveloper.github.io/portfolio/projects/aspnet-core-api/)
 

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1160" height="128" viewBox="0 0 1160 128" role="img" aria-labelledby="label">
-  <title id="label">Alex Arceo · C#, .NET, AI and OneStream</title>
+  <title id="label">Alex Arceo · .NET Backend Developer · Systems integration and applied AI</title>
   <defs>
     <linearGradient id="navy">
       <stop stop-color="#081629"/><stop offset=".58" stop-color="#102846"/><stop offset="1" stop-color="#303b4a"/>
@@ -18,6 +18,6 @@
     <text x="88" y="85" fill="#e6c382" font-size="46">#</text>
     <path stroke="#e6c382" d="M148 38v52"/>
     <text x="179" y="78" font-size="42" font-weight="600" letter-spacing="-1">Alex Arceo<tspan fill="#e6c382">.</tspan></text>
-    <text x="446" y="75" font-size="25" fill="#e6c382">C# · .NET · AI · OneStream</text>
+    <text x="446" y="75" font-size="25" fill="#e6c382">C# · .NET · Azure · Applied AI</text>
   </g>
 </svg>

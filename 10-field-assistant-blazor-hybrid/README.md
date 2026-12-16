@@ -1,4 +1,4 @@
-[![Alex Arceo · C#, .NET, AI and OneStream](../assets/section-heading.svg)](https://alexarceodeveloper.github.io/portfolio/projects/field-assistant-blazor-hybrid/)
+[![Alex Arceo · .NET Backend Developer · Systems integration and applied AI](../assets/section-heading.svg)](https://alexarceodeveloper.github.io/portfolio/projects/field-assistant-blazor-hybrid/)
 
 [Profile](https://github.com/AlexArceoDeveloper)　·　[Portfolio](https://alexarceodeveloper.github.io/portfolio/#projects)　·　[Project 10](https://alexarceodeveloper.github.io/portfolio/projects/field-assistant-blazor-hybrid/)
 

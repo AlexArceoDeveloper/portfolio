@@ -1,74 +1,56 @@
-[![Alex Arceo · Senior .NET Backend Developer · Systems integration, AI and OneStream](assets/portfolio-cover.svg)](https://alexarceodeveloper.github.io/portfolio/)
+[![Alex Arceo · .NET Backend Developer · Systems integration and applied AI](assets/portfolio-cover.svg)](https://alexarceodeveloper.github.io/portfolio/)
 
 [Portfolio in English](https://alexarceodeveloper.github.io/portfolio/?lang=en) · [Portfolio en español](https://alexarceodeveloper.github.io/portfolio/?lang=es) · [LinkedIn](https://www.linkedin.com/in/alejandro-alfonso-a-028949a7/)
 
-**Senior .NET Backend Developer** focused on systems integration, AI orchestration and financial reporting. The examples below show how I handle payment retries, enforce agent permissions and keep OneStream calculations consistent across reports.
+I’m Alex, a **.NET backend developer** specialising in C# APIs, systems integration on Azure and applied AI. Here you can follow a payment retry through the API, inspect an agent’s tool permissions or trace a sensor reading from MQTT to a Blazor dashboard.
 
-**Desarrollador backend sénior** especializado en integración de sistemas con C# y .NET. Los casos técnicos muestran cómo resuelvo los reintentos de pago, los permisos de los agentes de IA y la coherencia de los cálculos financieros en OneStream.
+**En español:** Desarrollo APIs con C# y ASP.NET Core, integro sistemas en Azure y aplico IA a procesos de negocio. Estos doce proyectos incluyen pagos, telemetría industrial, búsqueda documental y aplicaciones .NET MAUI.
 
 [Design decisions](https://alexarceodeveloper.github.io/portfolio/?lang=en#cases) · [Casos técnicos](https://alexarceodeveloper.github.io/portfolio/?lang=es#cases) · [Experiencia y tecnologías](https://alexarceodeveloper.github.io/portfolio/?lang=es#experience)
 
-## 12 · OneStream Workspace Assemblies
+## Projects
 
-[![Q1 2026 · Operating result versus budget · €130,600 actual, €117,000 budget, sample data](assets/financial-preview.svg)](https://alexarceodeveloper.github.io/portfolio/projects/onestream-workspace-assemblies/)
-
-[Interactive preview](https://alexarceodeveloper.github.io/portfolio/projects/onestream-workspace-assemblies/) · [Q1 financial report](https://alexarceodeveloper.github.io/portfolio/projects/onestream-workspace-assemblies/flash-2026M3.html) · [Source and tests](12-onestream-workspace-assemblies/) · [Guía en español](12-onestream-workspace-assemblies/docs/es.md)
-
-Why did March beat budget by €6,100? Revenue exceeded plan by €8,500, while operating expenses came in €2,400 above budget. The project shows how the same C# model produces both the monthly result and the €13,600 first-quarter variance using fictional data.
-
-La vista interactiva explica las diferencias entre el resultado y el presupuesto. El proyecto incluye la fábrica de servicios del workspace Default, funciones XFBR, vistas dinámicas y pruebas locales. Los adaptadores nativos requieren validación en OneStream.
-
-## Selected engineering evidence
-
-| Project | What it demonstrates | Verification |
+| Project | What to look for | Code and checks |
 | --- | --- | --- |
-| [OneStream Workspace Assemblies](12-onestream-workspace-assemblies/) | C# service factory in the Default workspace, XFBR, dynamic Cube Views, typed financial reporting and correlated logging | Standalone .NET 10 demo and tests in this repository |
-| [Field Assistant · Blazor Hybrid](10-field-assistant-blazor-hybrid) | .NET MAUI Blazor Hybrid, typed agent API integration, HTTPS boundaries, transient authentication and an offline-safe outbox | Windows release build plus executable core tests |
-| [AI Workflow Control Center](09-ai-workflow-control-center) | ASP.NET Core MVC, strongly typed Razor views, explainable routing and approval-aware workflow planning | Release build plus executable planning tests |
-| [Power Platform Service Requests](11-power-platform-service-requests) | Power Apps Canvas and Power Fx design, SharePoint list modelling, Power Automate flow design, Copilot Studio triage and source-control-friendly ALM boundaries | Offline schema and secret-safety validation |
-| [AI Automation Backend](08-ai-automation-backend) | .NET 10 AI agents, RAG, EF Core/PostgreSQL, Identity/JWT, AWS S3, OpenTelemetry and a Python neural-routing service | Executable .NET and Python tests plus compose topology |
-| [Intelligent Commerce Platform](04-intelligent-commerce-platform) | .NET 10 payments API, PostgreSQL/EF Core persistence, idempotency, signed webhooks, explainable risk rules, Docker and Azure Bicep | Executable domain tests and compose environment |
-| [Agentic Knowledge Hub](05-agentic-knowledge-hub) | Grounded retrieval, pgvector/Qdrant, approval-aware agents, external model integration and Python/.NET evaluation | Executable Python, safety, workflow and retrieval tests |
-| [Blazor Delivery Dashboard](03-blazor-delivery-dashboard) | Blazor status cards and progress indicators backed by an in-memory service | Release build in CI |
-| [AI Workflow Integration](02-ai-workflow-integration) | Deduplication and permission checks for workflow tools without executing them | Release build in CI |
-| [ASP.NET Core API](01-aspnet-core-api) | Delivery endpoints, input validation and HTTP responses | xUnit integration test for the health endpoint |
-| [Commerce Companion](06-commerce-companion) | Native .NET MAUI client for the commerce API with validation and safe HTTP boundaries | Windows release build in CI |
-| [Industrial Telemetry Platform](07-industrial-telemetry-platform) | MQTT ingestion, simulated equipment, append-only events and an interactive Blazor operations dashboard | Executable rules and persistence tests |
+| [04 · Intelligent Commerce Platform](https://alexarceodeveloper.github.io/portfolio/projects/intelligent-commerce-platform/) | The payments API returns the original payment ID on a retry with the same key. Risk decisions include the reasons. | [Source](04-intelligent-commerce-platform/) · [Tests](04-intelligent-commerce-platform/tests/Commerce.Domain.Tests/Program.cs) · [Azure App Service template](04-intelligent-commerce-platform/infra/main.bicep) |
+| [08 · AI Automation Backend](https://alexarceodeveloper.github.io/portfolio/projects/ai-automation-backend/) | A .NET agent classifies requests, retrieves evidence and flags external notifications for approval. | [Source](08-ai-automation-backend/) · [Policy tests](08-ai-automation-backend/tests/AiAutomation.Tests/Program.cs) · [Python router](08-ai-automation-backend/services/neural-router/) |
+| [07 · Industrial Telemetry Platform](https://alexarceodeveloper.github.io/portfolio/projects/industrial-telemetry-platform/) | Simulated equipment sends readings over MQTT. A Blazor dashboard shows when temperature, pressure or vibration crosses a threshold. | [Source](07-industrial-telemetry-platform/) · [Threshold tests](07-industrial-telemetry-platform/tests/Telemetry.Tests/Program.cs) |
+| [05 · Agentic Knowledge Hub](https://alexarceodeveloper.github.io/portfolio/projects/agentic-knowledge-hub/) | A retrieval-augmented generation (RAG) workflow cites supporting passages and flags missing evidence. Compare pgvector and Qdrant queries. | [Source](05-agentic-knowledge-hub/) · [Search adapters](05-agentic-knowledge-hub/src/KnowledgeHub.Api/VectorAdapters.cs) · [Tests](05-agentic-knowledge-hub/tests/KnowledgeHub.Tests/Program.cs) |
+| [10 · Field Assistant](https://alexarceodeveloper.github.io/portfolio/projects/field-assistant-blazor-hybrid/) | A .NET MAUI Blazor Hybrid client queues tasks without access tokens when the connection drops. | [Source](10-field-assistant-blazor-hybrid/) · [Outbox tests](10-field-assistant-blazor-hybrid/tests/FieldAssistant.Core.Tests/Program.cs) |
+| [06 · Commerce Companion](https://alexarceodeveloper.github.io/portfolio/projects/commerce-companion/) | A native .NET MAUI client checks payment details before submission and displays the API’s risk score. | [Source](06-commerce-companion/) · [Payment form](06-commerce-companion/src/Commerce.Companion/MainPage.xaml.cs) |
+| [09 · AI Workflow Control Center](https://alexarceodeveloper.github.io/portfolio/projects/ai-workflow-control-center/) | An ASP.NET Core MVC planner explains why a read-only request and an update to a payment provider need different approvals. | [Source](09-ai-workflow-control-center/) · [Planning tests](09-ai-workflow-control-center/tests/AiControlCenter.Tests/Program.cs) |
+| [11 · Power Platform Service Requests](https://alexarceodeveloper.github.io/portfolio/projects/power-platform-service-requests/) | A service desk design connects a Power Apps form, SharePoint lists and Power Automate assignment rules, with optional Copilot Studio triage. | [Design](11-power-platform-service-requests/) · [Flow](11-power-platform-service-requests/power-automate/flows/request-intake.definition.json) · [Offline checks](11-power-platform-service-requests/tests/test_artifacts.py) |
+| [01 · ASP.NET Core API](https://alexarceodeveloper.github.io/portfolio/projects/aspnet-core-api/) | Minimal API endpoints validate new delivery records and return HTTP errors for missing records. | [Source](01-aspnet-core-api/) · [Health check test](01-aspnet-core-api/tests/Portfolio.Api.Tests/HealthEndpointTests.cs) |
+| [02 · AI Workflow Integration](https://alexarceodeveloper.github.io/portfolio/projects/ai-workflow-integration/) | A workflow API removes duplicate tool requests and checks each name against an allowlist without executing the tools. | [Source](02-ai-workflow-integration/) · [Tool registry](02-ai-workflow-integration/src/AiWorkflow.Api/Program.cs) |
+| [03 · Blazor Delivery Dashboard](https://alexarceodeveloper.github.io/portfolio/projects/blazor-delivery-dashboard/) | Blazor components turn sample delivery records into status cards and progress indicators. | [Source](03-blazor-delivery-dashboard/) |
+| [12 · OneStream Workspace Assemblies](12-onestream-workspace-assemblies/) | A C# reporting model calculates monthly and cumulative budget variances from sample data. | [Interactive demo](https://alexarceodeveloper.github.io/portfolio/projects/onestream-workspace-assemblies/) · [Q1 report](https://alexarceodeveloper.github.io/portfolio/projects/onestream-workspace-assemblies/flash-2026M3.html) · [Guía en español](12-onestream-workspace-assemblies/docs/es.md) |
 
-## Technical background
+## Run the checks
 
-I work primarily on **C# backend services**. The project table above identifies what is implemented in each demo. My wider experience includes:
+With the .NET 10 SDK, run these from the repository root to check payment retries, agent permissions and telemetry alerts:
 
-- **Backend and data** — .NET and .NET Core, ASP.NET Core/MVC, REST APIs, EF Core, SQL Server, T-SQL, SQL Server Management Studio (SSMS) and PostgreSQL.
-- **Business applications** — C# Workspace Assemblies and dynamic Cube Views in OneStream, Power Apps, Dataverse, Power Automate and Copilot Studio.
-- **AI and analytics** — Python, language models (LLMs), retrieval with citations, Alteryx and Power BI.
-- **Client applications** — .NET MAUI, Blazor, WPF, Telerik, React, Angular, HTML, CSS and JavaScript.
-- **Delivery and tooling** — Azure, IIS, Azure DevOps, GitHub Actions, Git, Docker, Visual Studio, GitHub Copilot and Codex.
+```sh
+dotnet run --project 04-intelligent-commerce-platform/tests/Commerce.Domain.Tests -c Release
+dotnet run --project 08-ai-automation-backend/tests/AiAutomation.Tests -c Release
+dotnet run --project 07-industrial-telemetry-platform/tests/Telemetry.Tests -c Release
+```
 
-## Quality gates
+The [GitHub Actions workflow](.github/workflows/ci.yml) covers projects 01–11, including .NET and Python tests, Windows builds for both MAUI clients, Docker Compose configuration and Kubernetes manifests.
 
-Every public increment is expected to pass:
+<details>
+<summary>Additional checks for project 12 and the portfolio site</summary>
 
-- Release builds for all backend and web projects plus both MAUI Windows clients.
-- API integration tests plus executable domain, workflow, policy and client-core tests.
-- A repository audit that rejects private operating material, secrets and unintended metadata.
-- GitHub Actions validation on pushes and pull requests.
-
-## Explore locally
-
-For projects 01–11, follow each project's instructions or run the build and test commands from [the CI workflow](.github/workflows/ci.yml). Project 12 includes the [full library](12-onestream-workspace-assemblies/) as a Git subtree of its [standalone repository](https://github.com/AlexArceoDeveloper/OneStream-Workspace-Assemblies). No additional clone is necessary.
+The [standalone library](https://github.com/AlexArceoDeveloper/OneStream-Workspace-Assemblies) is already included. The tests exercise calculations and routing with local test doubles. The native adapters still need validation in the target environment.
 
 ```sh
 dotnet run --project 12-onestream-workspace-assemblies/tests/core -c Release
 dotnet run --project 12-onestream-workspace-assemblies/tests/routing -c Release
 dotnet run --project 12-onestream-workspace-assemblies/demo -c Release -- 2026M3
-dotnet run --project tools/OneStreamPreview -c Release
+node tools/OneStreamPreview/verify.mjs
 ```
 
-The demo writes `flash-2026M3.html` to the current directory. The last command prints the January–March series used by the interactive chart in `web/portfolio.js`. The two test projects verify the calculation engine and local routing with test doubles, not a live OneStream instance.
+The demo writes `flash-2026M3.html` to the current directory. The last command requires Node.js 22 and checks the project routes, shared assets and report figures against the C# model.
 
-Run `node tools/OneStreamPreview/verify.mjs` with .NET 10 and Node.js 22 to compare the published chart and report with the C# model and verify the project routes.
+</details>
 
-## Scope
-
-These are personal demonstration projects, separate from professional employment experience. They contain no employer-confidential information, credentials or production data.
+These are personal projects. They use sample data and contain no employer-confidential information, credentials or production data.

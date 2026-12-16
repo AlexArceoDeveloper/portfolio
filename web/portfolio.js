@@ -383,9 +383,9 @@
     <a class="brand" href="${portfolioUrl()}"><span class="monogram" aria-hidden="true">A<b>#</b></span><span class="brand-name">Alex Arceo</span></a>
     <nav class="nav" aria-label="${tr('Navegación principal','Main navigation')}">
       <a href="${portfolioUrl()}" ${!projectSlug ? 'aria-current="page"' : ''}>${tr("Inicio", "Home")}</a>
+      <a href="${portfolioUrl()}#cases">${tr("Casos", "Cases")}</a>
       <a href="${portfolioUrl()}#experience">${tr("Experiencia", "Experience")}</a>
-      <a href="${projectUrl(oneStream)}" ${projectSlug === oneStream.slug ? 'aria-current="page"' : ''}>OneStream</a>
-      <a href="${portfolioUrl()}#projects" ${projectSlug && projectSlug !== oneStream.slug ? 'aria-current="page"' : ''}>${t().projects}</a>
+      <a href="${portfolioUrl()}#projects" ${projectSlug ? 'aria-current="page"' : ''}>${t().projects}</a>
     </nav>
     <div class="tools">${contacts()}
       <div class="language-switch" role="group" aria-label="${tr('Idioma','Language')}">
@@ -457,21 +457,7 @@
     panel.querySelector(query).focus({preventScroll:true});
   });
 
-  function spotlight() {
-    return `<section class="spotlight" id="onestream"><div class="shell feature-inner">
-      <div>
-        <p class="eyebrow">${tr("Proyecto destacado","Featured project")}</p>
-        <h2><a href="${projectUrl(oneStream)}">OneStream <span>Workspace Assemblies</span></a></h2>
-        <p class="intro">${tr("Informes financieros en C# y Cube Views dinámicas. Compara el resultado operativo con el presupuesto mes a mes o en el acumulado del trimestre.", "C# financial reports and dynamic Cube Views. Compare operating results with budget by month or across the first quarter.")}</p>
-        <div class="actions">
-          <a class="button" href="${demoUrl}">${tr("Informe T1 (EN)","Q1 report")}${icon('up')}</a>
-          <a class="text-link" href="${projectUrl(oneStream)}">${tr("Ver proyecto","View project")}${icon('right')}</a>
-          <a class="text-link source" href="${oneStream.repository}">${icon("code")}${tr("Código","Code")}</a>
-        </div>
-      </div>
-      <div class="preview">${chart()}</div>
-    </div></section>`;
-  }
+  // Keep the interactive financial report within its project page.
 
   function projectHeader(project) {
     const preview = project === oneStream;
@@ -498,9 +484,9 @@
   }
 
   function projectNavigation(project) {
-    const index = projects.indexOf(project);
-    const previous = projects[(index + projects.length - 1) % projects.length];
-    const next = projects[(index + 1) % projects.length];
+    const index = orderedProjects.indexOf(project);
+    const previous = orderedProjects[(index + orderedProjects.length - 1) % orderedProjects.length];
+    const next = orderedProjects[(index + 1) % orderedProjects.length];
     return `<nav class="shell project-nav" aria-label="${tr('Navegación entre proyectos','Project navigation')}">
       <a rel="prev" href="${projectUrl(previous)}">
         <span class="number">${icon("left")}${tr("Anterior","Previous")} · ${previous.number}</span>
@@ -534,13 +520,13 @@
       code: "src/AiAutomation.Api/Domain.cs#L74", test: "tests/AiAutomation.Tests/Program.cs#L19"
     },
     {
-      id: "12", label: ["OneStream","OneStream"],
-      title: ["Una regla de cálculo para dos informes", "One calculation for two reporting channels"],
-      decision: ["El informe HTML y el servicio de datos de OneStream comparten el mismo núcleo en C#. Para el acumulado, el cálculo suma los importes antes de obtener los porcentajes, en vez de promediar los porcentajes mensuales.",
-                 "The HTML report and OneStream data service share a C# calculation engine. It calculates year-to-date percentages from the underlying totals rather than averaging monthly percentages."],
-      boundary: ["La prueba local usa datos ficticios y dobles de prueba. No requiere una instancia de OneStream.",
-                 "The local test uses sample data and test doubles. It runs without a OneStream instance."],
-      code: "src/ReportingCore.cs#L49", test: "tests/routing/Program.cs#L33"
+      id: "07", label: ["Telemetría","Telemetry"],
+      title: ["Alertas independientes del transporte", "Alert rules independent of the transport"],
+      decision: ["La clasificación de cada lectura se ejecuta en el dominio .NET, sin depender de MQTT ni de Blazor. Así puedo probar los umbrales de alerta sin desplegar un bróker ni conectar equipos físicos.",
+                 "A .NET domain rule classifies each reading independently of MQTT and Blazor. That makes it possible to test alert thresholds without a broker or physical equipment."],
+      boundary: ["En la simulación, una temperatura de 72 °C genera un aviso y una vibración de 13 mm/s activa una alerta crítica.",
+                 "In the simulation, a temperature of 72 °C triggers a warning and vibration of 13 mm/s triggers a critical alert."],
+      code: "src/Telemetry.Web/TelemetryDomain.cs#L15", test: "tests/Telemetry.Tests/Program.cs#L13"
     }
   ];
   let activeCase = cases[0];
@@ -592,10 +578,10 @@
         projects: ["08","11"]
       },
       {
-        title: tr("OneStream e informes financieros", "OneStream & financial reporting"),
+        title: tr("Datos y análisis financiero", "Data & financial analytics"),
         body: tr(
-          "Desarrollo Workspace Assemblies en C# para generar informes y Cube Views dinámicas en OneStream. Uso SQL, Alteryx y Power BI para preparar y analizar datos.",
-          "I develop C# Workspace Assemblies for financial reports and dynamic Cube Views in OneStream. I use SQL, Alteryx and Power BI for data preparation and analysis."
+          "Utilizo SQL y Alteryx para preparar los datos y Power BI para analizarlos. En el ejemplo financiero, la misma lógica de cálculo en C# sirve a un conjunto de datos de OneStream y a un informe HTML.",
+          "I prepare data with SQL and Alteryx and analyse it with Power BI. In the reporting sample, a shared C# calculation engine supplies both a OneStream dataset and an HTML report."
         ),
         projects: ["12"]
       },
@@ -624,7 +610,7 @@
         <article>
           <h3>PwC España</h3>
           <p class="role-meta">${tr("Especialista · Desde octubre de 2025","Specialist · October 2025 to present")}</p>
-          <p>${tr("En logística, diseño la coordinación entre agentes de Copilot Studio y flujos de Power Automate. En proyectos de implantación de OneStream, desarrollo y mantengo Workspace Assemblies en C# para informes financieros.", "In logistics, I design how Copilot Studio agents work with Power Automate flows. On OneStream implementations, I develop and maintain C# Workspace Assemblies for financial reporting.")}</p>
+          <p>${tr("Diseño flujos de trabajo con agentes de Copilot Studio y Power Automate para operaciones logísticas. También desarrollo extensiones financieras en C# para implantaciones de OneStream.", "I design logistics workflows with Copilot Studio agents and Power Automate. I also develop C# financial reporting extensions for OneStream implementations.")}</p>
         </article>
         <article>
           <h3>Northern Ireland Housing Executive</h3>
@@ -646,6 +632,8 @@
       </div>
     </section>`;
   };
+  const portfolioOrder = ["04","08","07","05","10","11","01","06","09","02","03","12"];
+  const orderedProjects = [...projects].sort((a,b) => portfolioOrder.indexOf(a.number) - portfolioOrder.indexOf(b.number));
   const categories = [
     {name:["Todos","All"], ids:projects.map(p=>p.number)},
     {name:["Finanzas","Finance"], ids:["12","04","06"]},
@@ -658,7 +646,7 @@
     `${categories[filter].ids.length} de ${projects.length} proyectos`,
     `${categories[filter].ids.length} of ${projects.length} projects`
   );
-  const catalog = () => projects.filter(p=>categories[filter].ids.includes(p.number)).map(p=>`<a class="card" href="${projectUrl(p)}">
+  const catalog = () => orderedProjects.filter(p=>categories[filter].ids.includes(p.number)).map(p=>`<a class="card" href="${projectUrl(p)}">
     <span class="number">${p.number} ${icon('up')}</span>
     <h3>${escape(p.name)}</h3>
     <p>${escape(tr(p.focusEs,p.focus))}</p>
@@ -675,17 +663,17 @@
 
   const render = () => {
     document.documentElement.lang = language;
-    document.title = tr("Alex Arceo | Desarrollador backend sénior C# y .NET", "Alex Arceo | Senior .NET Backend Developer");
+    document.title = tr("Alex Arceo | Desarrollador backend C# y .NET", "Alex Arceo | .NET Backend Developer");
     if (!projectSlug) {
       app.innerHTML = `${header()}
         <section class="hero">
           ${engraving()}
           <div class="shell hero-inner">
             <div class="hero-copy">
-              <p class="eyebrow">${tr("Desarrollador backend sénior","Senior Backend Developer")}</p>
+              <p class="eyebrow">${tr("Desarrollador backend · C# y .NET","Backend Developer · C# & .NET")}</p>
               <h1>Alex Arceo<span>.</span></h1>
-              <p class="expertise">${tr("Arquitectura .NET e integración de sistemas", ".NET architecture and systems integration")}</p>
-              <p class="intro">${tr("En PwC España diseño cómo se coordinan los agentes de IA en operaciones logísticas. En las implantaciones de OneStream, traduzco las reglas de cálculo financiero a componentes reutilizables en C#.", "At PwC Spain, I design how AI agents work together in logistics operations. For OneStream implementations, I translate financial reporting rules into reusable C# components.")}</p>
+              <p class="expertise">${tr("Integración de sistemas e IA aplicada", "Systems integration and applied AI")}</p>
+              <p class="intro">${tr("En PwC España diseño la integración de agentes de IA en procesos logísticos. Antes trabajé en Belfast, donde desarrollé servicios en .NET para la gestión de vivienda pública.", "At PwC Spain, I design how AI agents fit into logistics workflows. Previously, I built .NET services for public housing in Belfast, serving residents and staff at the Northern Ireland Housing Executive.")}</p>
               <div class="actions">
                 <a class="button primary" href="#cases">${tr("Ver casos técnicos","View case studies")}${icon('down')}</a>
                 <a class="button" href="#projects">${t().allProjects}${icon('grid')}</a>
@@ -696,7 +684,6 @@
         </section>
         ${caseStudies()}
         ${experience()}
-        ${spotlight()}
         <section class="shell section" id="projects">
           <div class="section-head">
             <div><p class="eyebrow">Portfolio</p><h2 class="count">${projectCount()}</h2></div>
@@ -750,7 +737,7 @@
   };
   const syncSection = () => {
     if (projectSlug) return;
-    const hash = ["#projects", "#experience"].includes(window.location.hash) ? window.location.hash : "";
+    const hash = ["#cases", "#projects", "#experience"].includes(window.location.hash) ? window.location.hash : "";
     app.querySelectorAll(".nav a").forEach(link => {
       if (link.hash === hash && link.pathname === new URL(portfolioUrl(), window.location.href).pathname) {
         link.setAttribute("aria-current", hash ? "location" : "page");

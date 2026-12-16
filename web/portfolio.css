@@ -70,13 +70,6 @@ h3 { font-size: 1.32rem; line-height: 1.25; letter-spacing: -.025em; font-weight
 .portrait::after { content:""; position:absolute; top:14%; right:9%; width:8px; height:8px; border-radius:50%; background:var(--gold); box-shadow: 0 0 0 5px #eed59520; }
 
 .spotlight { border-block: 1px solid var(--line); background: linear-gradient(110deg, #162332 0%, #202e40 64%, #293442); }
-.feature-inner { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1.05fr); gap:6%; align-items:center; padding-block: 55px; }
-.feature-inner h2 { font-size:clamp(2rem,3.55vw,3rem); font-weight:600; line-height:1.13; letter-spacing:-.04em; }
-.feature-inner h2 span { display:block; }
-.feature-inner .intro { margin-top:17px; font-size:1.02rem; }
-.feature-inner .actions { gap:clamp(14px,2vw,28px); margin-top:24px; }
-.feature-inner .button { border-color:#e6c38299; color: var(--gold); padding-inline:17px; }
-.feature-inner .source { color:var(--copy); }
 .financial { background:linear-gradient(125deg,#102440,#0b192c); border:1px solid #a4bbdb42; border-radius:14px; padding:24px 26px 19px; box-shadow:0 12px 25px #070d1729; font-variant-numeric:tabular-nums; }
 .chart-head,.chart-meta { justify-content:space-between; gap:10px; }
 .chart-head h3 { display:flex; align-items:center; font-size:1rem; line-height:1.4; gap:10px; white-space:nowrap; letter-spacing:-.01em; }
@@ -116,7 +109,7 @@ h3 { font-size: 1.32rem; line-height: 1.25; letter-spacing: -.025em; font-weight
 .case-studies article .case-limit { font-size:.92rem; color:var(--muted); }
 .case-studies .evidence-links { margin:18px 0 0; }
 .career article .role-meta { color:var(--gold); font-size:.9rem; }
-.experience { display:grid; grid-template-columns: .95fr 1.05fr; gap:8%; }
+.experience { border-bottom:1px solid var(--line); display:grid; grid-template-columns: .95fr 1.05fr; gap:8%; }
 .career h2 { font-size:clamp(2rem,3.15vw,2.55rem); }
 .career article { margin:25px 0; border-left:2px solid #e6c38280; padding-left:20px; }
 .career h3 { font-size:1.13rem; }
@@ -175,20 +168,17 @@ h3 { font-size: 1.32rem; line-height: 1.25; letter-spacing: -.025em; font-weight
 
 @media(max-width:1080px) {
   .shell { width:92%; }
-  .feature-inner { gap:4%; }
   .financial { padding:18px; }
   .chart-head h3 { font-size:.94rem; gap:7px; }
   .periods button { padding:5px 8px; }
-  .feature-inner .actions { gap:15px; }
   .button,.text-link { font-size:.9rem; }
 }
 @media(max-width:940px) {
   .case-studies { grid-template-columns:1fr; gap:26px; }
   .case-studies article { padding-left:0; border-left:0; }
   .case-options { margin-top:14px; }
-  .feature-inner,.project-hero.with-preview,.details { grid-template-columns:1fr; gap:32px; }
-  .feature-inner,.with-preview { width:min(680px,90%); padding-block:46px; }
-  .feature-inner h2 span { display:inline; }
+  .project-hero.with-preview,.details { grid-template-columns:1fr; gap:32px; }
+  .with-preview { width:min(680px,90%); padding-block:46px; }
   .project-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .column-pair i { width:20%; }
   .amount strong { font-size:2rem; }
@@ -238,7 +228,6 @@ h3 { font-size: 1.32rem; line-height: 1.25; letter-spacing: -.025em; font-weight
   .section { padding-block:46px; }
   .filters { gap:6px; }
   .filters button { padding:7px 10px; }
-  .feature-inner h2 span { display:block; }
   .financial { padding:16px; }
   .chart-head,.chart-meta { flex-wrap:wrap; }
   .chart-meta { font-size:.7rem; }
@@ -251,22 +240,16 @@ h3 { font-size: 1.32rem; line-height: 1.25; letter-spacing: -.025em; font-weight
 }
 @media(max-width:490px) {
   .project-hero .button { width:100%; }
-  .feature-inner .actions { display:grid; grid-template-columns: auto auto; justify-content:start; gap:0 20px; }
-  .feature-inner .actions .button { grid-row:1 / 3; }
-  .feature-inner .actions .text-link { padding:7px 0; }
 }
 @media(max-width:410px) {
   .case-options { gap:3px 12px; }
   .case-options button { font-size:.83rem; }
   .hero-copy .eyebrow { font-size:.7rem; letter-spacing:.11em; }
   .hero .button { font-size:.84rem; padding-inline:10px; gap:6px; }
-  .feature-inner .actions { gap:0 15px; }
-  .feature-inner .button { padding-inline:10px; }
   .nav { gap:8px; justify-content:space-between; flex-wrap:wrap; }
   .nav a { font-size:clamp(.75rem,3.6vw,.875rem); }
   .topbar .socials { display:none; }
   .language-switch { border:none; }
-  .feature-inner h2 { font-size:1.8rem; }
 }
 @media(prefers-reduced-motion:reduce) {
   html { scroll-behavior:auto; }
